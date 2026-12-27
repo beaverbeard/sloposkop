@@ -1,21 +1,25 @@
+# Sloposkop
+
 [Русский](README.md) · [English](README.en.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cover-en-dark.svg">
-  <img src="assets/brand/cover-en-light.svg" alt="Sloposkop. Find and fix visual AI slop." width="1280">
+  <img src="assets/brand/cover-en-light.svg" alt="Sloposkop. An eye on two slides." width="1280">
 </picture>
 
-# Sloposkop
+**Sloposkop helps AI agents find and fix visual AI slop.** It compares a design with its brief, explains where the message gets lost and suggests small, targeted edits. Use it for slides, charts, illustrations, websites, interfaces and packaging.
 
-**A visual design review skill for AI agents.** Give your agent a poster, website, interface, chart, slide deck or product series. Sloposkop helps it spot what broke, explain why it matters and make the smallest useful change.
+> **Putting a deck together?** Use [PointNote](https://github.com/beaverbeard/pointnote) to shape the story and design the slides. Then give Sloposkop the brief and the deck. Ask it to check whether key numbers are legible at presentation size, charts exaggerate differences or caveats got lost in the layout.
 
 [Download the skill](https://github.com/beaverbeard/sloposkop/releases/latest/download/sloposkop.zip) · [Install](#installation) · [50 examples](https://beaverbeard.github.io/sloposkop/en.html) · [Research](#research) · [Русский](README.md)
 
-An animal shelter needs a poster for three orange cats and two gray cats. The lettering is crisp, the composition works and there are exactly five cats. Ready to print?
+## What decision are we asking for?
 
-![Two orange cats on the left. On the right, the center cat has changed color to match the brief.](docs/examples/11-cats.png)
+One location took 50 orders in a week. Of those, 38 came in after 6 pm. The team wants to try an evening shift for two weeks. Three identical cards give the proposal, the evidence and the caveat equal weight.
 
-Only **one** cat needs a change. The collars, expressions, background and composition are worth keeping. That distinction drives the review.
+![The proposal moves into the heading and a dot chart shows 38 of 50 orders.](docs/examples/06-pitch.png)
+
+The audience can now see what to vote on. The dots show the share of evening orders. The note beside them makes it clear that one week of observations at a single location cannot speak for the entire chain.
 
 ## Research
 
@@ -62,11 +66,13 @@ Friday sold 98 tickets and Saturday sold 100. Both charts have accurate labels. 
 
 The encoding matters. Bar length carries the comparison here. A line chart of small fluctuations can benefit from a clearly marked, narrow range.
 
-### Give the decision a headline
+### Change the color of one cat
 
-Three identical cards give a finding, a caveat and a proposal equal weight. The revised slide leads with a two-week evening shift trial. It shows 38 late orders out of 50 and keeps the one-location, seven-day limitation visible.
+An animal shelter needs a poster for three orange cats and two gray cats. The lettering is crisp, the composition works and there are exactly five cats. Ready to print?
 
-![The proposal moves into the heading and a dot chart shows 38 of 50 orders.](docs/examples/06-pitch.png)
+![Two orange cats on the left. On the right, the center cat has changed color to match the brief.](docs/examples/11-cats.png)
+
+Only **one** cat needs a change. The collars, expressions, background and composition are worth keeping. That distinction drives the review.
 
 **[Browse all 50 examples →](https://beaverbeard.github.io/sloposkop/en.html)** · [View on GitHub](docs/examples/README.en.md)
 
@@ -144,7 +150,13 @@ Our [96 browser fixtures](tests/README.md) cover eight tasks in six variants, ea
 
 Visual cues alone cannot establish authorship. Smooth skin can come from retouching. Repeated cards may help compare equivalent plans. Sloposkop looks for a consequence you can demonstrate. A screenshot can show a button. Confirming what it opens or whether a failed attempt preserves user input requires a working interface.
 
-For Russian text editing, see [Slopotron](https://github.com/beaverbeard/slopotron) and the [Redkollegiya editorial suite](https://github.com/beaverbeard/redkollegiya).
+## Using Sloposkop with PointNote
+
+With both skills installed, try this prompt.
+
+> Build a meeting deck from my brief using PointNote. Then run Sloposkop in Detect mode. Show me where the proposal could be mistaken for a fact, where a chart conflicts with its headline and what went missing in the PDF export. If the PDF is unavailable, say so. Leave the slides unchanged.
+
+Sloposkop also works on its own with slides from any presentation editor.
 
 [ZIP in this repository](docs/downloads/sloposkop.zip) · [MIT license](LICENSE) · [Credits and third-party material](THIRD_PARTY_NOTICES.md) · [Report an issue](https://github.com/beaverbeard/sloposkop/issues)
 

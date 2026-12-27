@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img"><title>Sloposkop</title><rect width="256" height="256" rx="45" fill="#f5f0e7"/><circle cx="24" cy="128" r="11.232" fill="#191918"/><circle cx="50" cy="102" r="11.232" fill="#191918"/><circle cx="76" cy="76" r="11.232" fill="#191918"/><circle cx="102" cy="63.0" r="11.232" fill="#191918"/><circle cx="128" cy="59.10000000000001" r="11.232" fill="#191918"/><circle cx="154" cy="63.0" r="11.232" fill="#191918"/><circle cx="180" cy="76" r="11.232" fill="#191918"/><circle cx="206" cy="102" r="11.232" fill="#191918"/><circle cx="232" cy="128" r="11.232" fill="#191918"/><circle cx="50" cy="154" r="11.232" fill="#191918"/><circle cx="76" cy="180" r="11.232" fill="#191918"/><circle cx="102" cy="193.0" r="11.232" fill="#191918"/><circle cx="128" cy="196.89999999999998" r="11.232" fill="#191918"/><circle cx="154" cy="193.0" r="11.232" fill="#191918"/><circle cx="180" cy="180" r="11.232" fill="#191918"/><circle cx="206" cy="154" r="11.232" fill="#191918"/><circle cx="128" cy="128" r="35.1" fill="#eb3d27"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img"><title>Sloposkop</title><rect width="256" height="256" rx="45" fill="#fbf3e8"/><g transform="translate(16 46) scale(1.135)">
+        <rect width="161" height="114" rx="19" fill="#0745df"/>
+        <rect x="31" y="31" width="166" height="114" rx="19" fill="#ff6245"/>
+        <path d="M58 88 Q114 20 170 88 Q114 156 58 88Z" fill="#fff9ef"/>
+        <circle cx="114" cy="88" r="22" fill="#0a142e"/>
+        <circle cx="121" cy="81" r="5" fill="#fff9ef"/>
+    </g></svg>
