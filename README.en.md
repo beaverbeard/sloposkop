@@ -9,6 +9,8 @@
 
 **Sloposkop helps AI agents find and fix visual AI slop.** It compares a design with its brief, explains where the message gets lost and suggests small, targeted edits. Use it for slides, charts, illustrations, websites, interfaces and packaging.
 
+> **Working on the words, too?** Give [Megatext](https://github.com/beaverbeard/megatext) your notes or a draft in Russian. It can turn an outline into a talk, sharpen slide headlines and check facts. Include a couple of writing samples to help it match your voice.
+>
 > **Putting a deck together?** Use [PointNote](https://github.com/beaverbeard/pointnote) to shape the story and design the slides. Then give Sloposkop the brief and the deck. Ask it to check whether key numbers are legible at presentation size, charts exaggerate differences or caveats got lost in the layout.
 
 [Download the skill](https://github.com/beaverbeard/sloposkop/releases/latest/download/sloposkop.zip) · [Install](#installation) · [50 examples](https://beaverbeard.github.io/sloposkop/en.html) · [Research](#research) · [Русский](README.md)
