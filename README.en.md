@@ -9,7 +9,7 @@
 
 **A visual design review skill for AI agents.** Give your agent a poster, website, interface, chart, slide deck or product series. Sloposkop helps it spot what broke, explain why it matters and make the smallest useful change.
 
-[Download the skill](docs/downloads/sloposkop.zip) · [Install](#installation) · [50 examples](docs/examples/README.en.md) · [Research](#research) · [Русский](README.md)
+[Download the skill](https://github.com/beaverbeard/sloposkop/releases/latest/download/sloposkop.zip) · [Install](#installation) · [50 examples](https://beaverbeard.github.io/sloposkop/en.html) · [Research](#research) · [Русский](README.md)
 
 An animal shelter needs a poster for three orange cats and two gray cats. The lettering is crisp, the composition works and there are exactly five cats. Ready to print?
 
@@ -68,7 +68,7 @@ Three identical cards give a finding, a caveat and a proposal equal weight. The 
 
 ![The proposal moves into the heading and a dot chart shows 38 of 50 orders.](docs/examples/06-pitch.png)
 
-**[Browse all 50 examples →](docs/examples/README.en.md)**
+**[Browse all 50 examples →](https://beaverbeard.github.io/sloposkop/en.html)** · [View on GitHub](docs/examples/README.en.md)
 
 The collection covers 12 web and app screens, nine illustrations, 11 data graphics and diagrams, ten typography and branding examples, and eight presentation examples.
 
@@ -111,7 +111,7 @@ Open the English guide and verify that checks D1 and S3 are available.
 Leave my project files untouched.
 ```
 
-For manual installation, [download sloposkop.zip](docs/downloads/sloposkop.zip). It contains a single bilingual skill folder. If your application supports skill ZIP imports, use the ZIP directly. Otherwise extract the folder into the agent's skill directory. Typical local paths are `~/.codex/skills/sloposkop/SKILL.md` or `~/.claude/skills/sloposkop/SKILL.md`.
+For manual installation, [download sloposkop.zip](https://github.com/beaverbeard/sloposkop/releases/latest/download/sloposkop.zip). It contains a single bilingual skill folder. If your application supports skill ZIP imports, use the ZIP directly. Otherwise extract the folder into the agent's skill directory. Typical local paths are `~/.codex/skills/sloposkop/SKILL.md` or `~/.claude/skills/sloposkop/SKILL.md`.
 
 Open a fresh session, attach a design and ask for “Sloposkop, Detect only”. For image-capable chats without native skill support, attach the [English field guide](.claude/skills/sloposkop/references/english.md) alongside the artifact. Editing and browser checks depend on the host's available tools.
 
@@ -146,6 +146,6 @@ Visual cues alone cannot establish authorship. Smooth skin can come from retouch
 
 For Russian text editing, see [Slopotron](https://github.com/beaverbeard/slopotron) and the [Redkollegiya editorial suite](https://github.com/beaverbeard/redkollegiya).
 
-[MIT license](LICENSE) · [Credits and third-party material](THIRD_PARTY_NOTICES.md) · [Report an issue](https://github.com/beaverbeard/sloposkop/issues)
+[ZIP in this repository](docs/downloads/sloposkop.zip) · [MIT license](LICENSE) · [Credits and third-party material](THIRD_PARTY_NOTICES.md) · [Report an issue](https://github.com/beaverbeard/sloposkop/issues)
 
 If a suggested change damaged a good design decision, a small example with the original goal and the detail worth protecting is particularly useful. Remove confidential material before posting.
