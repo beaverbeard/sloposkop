@@ -3,8 +3,8 @@
 [Русский](README.md) · [English](README.en.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cover-en-dark.svg">
-  <img src="assets/brand/cover-en-light.svg" alt="Sloposkop. An eye on two slides." width="1280">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/pointnote-en-dark.png">
+  <img src="assets/brand/pointnote-en-light.png" alt="Sloposkop. An eye on two slides." width="1280">
 </picture>
 
 **Sloposkop helps AI agents find and fix visual AI slop.** It compares a design with its brief, explains where the message gets lost and suggests small, targeted edits. Use it for slides, charts, illustrations, websites, interfaces and packaging.

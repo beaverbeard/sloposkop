@@ -7,6 +7,10 @@ docs=root/'docs'
 s=BeautifulSoup((docs/'index.html').read_text(),'html.parser')
 s.html['lang']='en'
 s.title.string='Sloposkop · 50 before-and-after examples'
+s.select_one('[property="og:title"]')['content']=s.title.string
+s.select_one('[property="og:url"]')['content']+='en.html'
+s.select_one('[property="og:image"]')['content']='https://beaverbeard.github.io/sloposkop/social-en.png'
+s.select_one('[property="og:image:alt"]')['content']='Sloposkop'
 s.find('meta',attrs={'name':'description'})['content']='Review websites, graphics, packaging and slides with 50 illustrated design corrections.'
 s.select_one('.brand').contents[-1].replace_with('Sloposkop')
 toggle=s.select_one('a[href="en.html"]')

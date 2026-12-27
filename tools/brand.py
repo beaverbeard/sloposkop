@@ -54,8 +54,12 @@ for dark in [False,True]:
         width=sum(font.getGlyphSet()[font.getBestCmap()[ord(c)]].width for c in name)*size/font['head'].unitsPerEm+tracking*(len(name)-1)
         left=round((1280-width-222)/2)
         base=f'<rect width="1280" height="500" fill="{bg}"/>'
-        base+=mark(left,178,1)+label(left+222,295,name,size,fg,1,tracking)
+        lockup=mark(left,178,1)+label(left+222,295,name,size,fg,1,tracking)
+        base+=lockup
         write('cover-'+lang+'-'+mode,1280,500,base,name)
+        if not dark:
+            social=f'<rect width="1280" height="640" fill="{bg}"/><g transform="translate(0 70)">{lockup}</g>'
+            write('social-'+lang,1280,640,social,name)
         names=['разных работ','карточек','проверок','пар примеров'] if ru else ['distinct works','evidence cards','checks','example pairs']
         s=f'<rect width="1280" height="204" fill="{bg}"/>'
         for i,k in enumerate(names):

@@ -3,8 +3,8 @@
 [Русский](README.md) · [English](README.en.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cover-ru-dark.svg">
-  <img src="assets/brand/cover-ru-light.svg" alt="Слопоскоп. Глаз на двух слайдах." width="1280">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/pointnote-ru-dark.png">
+  <img src="assets/brand/pointnote-ru-light.png" alt="Слопоскоп. Глаз на двух слайдах." width="1280">
 </picture>
 
 **Слопоскоп помогает ИИ-агенту найти и убрать визуальный нейрослоп.** Он сверяет готовый макет с задачей, показывает, где теряется смысл, и предлагает точечные правки. Работает с презентациями, графиками, иллюстрациями, сайтами, интерфейсами и упаковкой.
