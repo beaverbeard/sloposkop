@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Sloposkop · 50 before-and-after examples</title>
+<meta content="Review websites, graphics, packaging and slides with 50 illustrated design corrections." name="description"/>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#191a19;--bg:#fcfbf7;--line:#d5d4cb;--sub:#585a55;--accent:#ac301a;--tag:#daff67;--wrap:1220px}
+body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.45 Onest,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(100% - 80px,var(--wrap));margin:auto}
+header{padding-top:32px}
+.top, .row, .side, footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand, .code, .idx, .row a, .totop, .label, .big, footer{font:600 14px/1.3 "Liberation Mono",monospace}
+.top{border-bottom:2px solid;padding-bottom:19px}
+.brand,.row a{display:inline-flex;align-items:center;gap:10px}
+.logo{width:37px;height:23px;border:2px solid;display:inline-flex;padding:3px;gap:3px;transform:skewX(-12deg)}
+.logo:before,.logo:after{content:"";flex:1;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px)}
+.logo:after{background:currentColor}
+a{color:inherit;text-underline-offset:.2em}
+a:hover,summary:hover{color:var(--accent)}
+h1,h2,p,figure,fieldset{margin:0}
+h1{font-size:clamp(50px,7vw,100px);font-weight:770;letter-spacing:-.07em;line-height:1.04;margin:36px 0 19px}
+h1 span{color:var(--accent);font-weight:460}
+header p{max-width:740px;font-size:clamp(17px,2vw,21px);line-height:1.4;letter-spacing:-.02em}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:27px}
+label, summary{cursor:pointer}
+label{position:relative;display:flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:8px;font-size:16px;min-height:44px;padding:8px 14px}
+label small{font-size:13px;font-variant-numeric:tabular-nums}
+input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible,label:has(:focus-visible){outline:3px solid #e87522;outline-offset:3px}
+nav{margin:19px 0 28px;color:var(--sub)}
+nav summary{font-size:16px;padding:6px 0}
+.list{columns:3;column-gap:24px;padding-top:12px}
+.list a{display:block;text-decoration:none;padding:6px 0;font-size:16px;break-inside:avoid}
+.list a:hover{text-decoration:underline}
+section{padding:32px 0 48px;border-top:1px solid var(--line);scroll-margin-top:12px}
+.row{align-items:flex-start}
+h2{font-size:clamp(25px,3vw,40px);font-weight:680;letter-spacing:-.045em;line-height:1.14}
+.idx{color:var(--accent);margin-right:12px;font-size:0.65em;font-weight:550;letter-spacing:-.05em}
+.row a{text-decoration:none;min-height:40px;color:var(--sub);flex-shrink:0}
+.row a:hover{text-decoration:underline}
+.code{color:var(--sub)}
+section p{max-width:840px;padding:11px 0 18px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.label{display:inline-block;font-size:15px;padding:4px 10px;margin-bottom:10px;background:var(--ink);color:var(--bg);border-radius:5px}
+figure+figure .label{background:var(--tag);color:#15210c}
+.art{aspect-ratio:8/5;overflow:hidden;border-radius:11px;position:relative;background:#f4f4f2}
+.art::after{content:"";position:absolute;inset:0 auto 0 0;width:203.75%;background:var(--pair) no-repeat center / 100% 100%}
+figure+figure .art::after{left:-103.75%}
+figcaption{line-height:1.35;font-size:clamp(17px,1.52vw,20px);margin-top:11px;letter-spacing:-.016em}
+.side{margin-top:20px;align-items:flex-start}
+.side details{flex:1;max-width:800px}
+.side summary{font-size:16px;font-weight:630;line-height:1.7}
+.side p{padding:8px 0 0;font-size:16px;color:var(--sub)}
+.big,.totop{color:var(--sub);white-space:nowrap;line-height:2;font-weight:430}
+footer{padding:20px 0 46px;border-top:1px solid var(--line);color:var(--sub);font-weight:450}
+footer p{max-width:750px}
+main:has(#f1:checked) :is(section,.list a):not(.g1){display:none}
+main:has(#f2:checked) :is(section,.list a):not(.g2){display:none}
+main:has(#f3:checked) :is(section,.list a):not(.g3){display:none}
+main:has(#f4:checked) :is(section,.list a):not(.g4){display:none}
+main:has(#f5:checked) :is(section,.list a):not(.g5){display:none}
+@media(max-width:850px){main{width:calc(100% - 36px)}.list{columns:2}.grid{gap:16px}.top .code{font-size:12px}}
+@media(max-width:730px){.grid{grid-template-columns:1fr;gap:24px}header{padding-top:19px}
+.top{padding-bottom:14px}.top .code{display:none}h1{font-size:clamp(38px,11vw,70px);margin:24px 0 14px}
+section{padding:24px 0 32px}.filters{gap:6px;margin-top:19px}
+label{font-size:14px;padding:7px 10px;gap:6px;min-height:40px}
+section p{font-size:16px}.side{flex-wrap:wrap;gap:8px}.side details{flex-basis:100%}.row{align-items:baseline;gap:5px;flex-wrap:wrap}
+.row a{min-height:24px;font-size:13px}.list{columns:1}.idx{margin-right:7px}footer{align-items:flex-start;flex-direction:column}
+.brand{font-size:13px}.logo{width:31px;height:20px}.label{margin-bottom:7px}
+}
+@media(prefers-color-scheme:dark){:root{--bg:#191a1b;--ink:#fafaf5;--sub:#bcbfb9;--line:#474946;--accent:#ffa081}}
+@media print{.filters,nav,.totop,.big{display:none}section{break-inside:avoid;display:block!important}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body><main id="start">
+<header><div class="top"><div class="brand"><i aria-hidden="true" class="logo"></i>Sloposkop</div><a href="index.html" style="margin-left:auto">Русский</a><a class="code" href="https://github.com/beaverbeard/sloposkop">GitHub ↗</a></div>
+<h1>Before <span>→</span> After</h1>
+<p>50 design examples. Compare the two versions and expand “How to fix it” to see what to change and what to keep. The original artwork uses Russian text.</p>
+</header>
+<div aria-label="Category" class="filters" role="radiogroup"><label><input checked="" id="f0" name="topic" type="radio"/>All <small>50</small></label>
+<label><input id="f1" name="topic" type="radio"/>Web &amp; apps <small>12</small></label>
+<label><input id="f2" name="topic" type="radio"/>Illustrations <small>9</small></label>
+<label><input id="f3" name="topic" type="radio"/>Data &amp; diagrams <small>11</small></label>
+<label><input id="f4" name="topic" type="radio"/>Type &amp; branding <small>10</small></label>
+<label><input id="f5" name="topic" type="radio"/>Slides <small>8</small></label></div>
+<nav><details><summary>Jump to an example</summary><div class="list"><a class="g1" href="#n1">01　Bakery</a>
+<a class="g3" href="#n2">02　Ticket sales</a>
+<a class="g4" href="#n3">03　Concert poster</a>
+<a class="g1" href="#n4">04　Seat selection</a>
+<a class="g4" href="#n5">05　Coffee packaging</a>
+<a class="g5" href="#n6">06　Decision slide</a>
+<a class="g2" href="#n7">07　Sunlight</a>
+<a class="g1" href="#n8">08　Payment failure</a>
+<a class="g3" href="#n9">09　Shuttle map</a>
+<a class="g1" href="#n10">10　Festival schedule</a>
+<a class="g2" href="#n11">11　Shelter poster</a>
+<a class="g3" href="#n12">12　Late deliveries</a>
+<a class="g3" href="#n13">13　City participation</a>
+<a class="g4" href="#n14">14　Train ticket</a>
+<a class="g1" href="#n15">15　Pottery workshop</a>
+<a class="g2" href="#n16">16　Orange juice</a>
+<a class="g2" href="#n17">17　Bicycle</a>
+<a class="g2" href="#n18">18　Lighthouse</a>
+<a class="g2" href="#n19">19　Teapot</a>
+<a class="g2" href="#n20">20　Wristwatch</a>
+<a class="g2" href="#n21">21　Still life</a>
+<a class="g2" href="#n22">22　Kite</a>
+<a class="g1" href="#n23">23　Book search</a>
+<a class="g1" href="#n24">24　Newsletter</a>
+<a class="g1" href="#n25">25　Call settings</a>
+<a class="g1" href="#n26">26　Restaurant booking</a>
+<a class="g1" href="#n27">27　Studio pricing</a>
+<a class="g1" href="#n28">28　File export</a>
+<a class="g1" href="#n29">29　Delete a draft</a>
+<a class="g3" href="#n30">30　Missing observations</a>
+<a class="g3" href="#n31">31　Budget shares</a>
+<a class="g3" href="#n32">32　Cost estimate</a>
+<a class="g3" href="#n33">33　Sales forecast</a>
+<a class="g3" href="#n34">34　Room capacity</a>
+<a class="g3" href="#n35">35　Crossing lines</a>
+<a class="g3" href="#n36">36　Audience poll</a>
+<a class="g4" href="#n37">37　Lemon soda</a>
+<a class="g4" href="#n38">38　Tea collection</a>
+<a class="g4" href="#n39">39　Magazine cover</a>
+<a class="g4" href="#n40">40　Cinema sign</a>
+<a class="g4" href="#n41">41　Poster price</a>
+<a class="g4" href="#n42">42　Museum tote</a>
+<a class="g4" href="#n43">43　Night run</a>
+<a class="g5" href="#n44">44　Approval flow</a>
+<a class="g5" href="#n45">45　Slide order</a>
+<a class="g5" href="#n46">46　Research headline</a>
+<a class="g5" href="#n47">47　Production timeline</a>
+<a class="g5" href="#n48">48　Venue directions</a>
+<a class="g5" href="#n49">49　Interview slide</a>
+<a class="g5" href="#n50">50　Closing slide</a></div></details></nav>
+<section class="g1" id="n1" style="--pair:url(examples/previews/01-bakery.webp)">
+<div class="row"><h2><span class="idx">01</span>Bakery</h2><a aria-label="Link to example 1" href="#n1">S3 · U1　#</a></div>
+<p>Let customers reserve bread for the next batch.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="The first screen is all promises." class="art" role="img"></div><figcaption>The first screen is all promises.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="Product, price and pickup time are visible." class="art" role="img"></div><figcaption>Product, price and pickup time are visible.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Keep the purple and the logo. Replace generic claims with the 500 g loaf, 280 ₽ price, 17:00 pickup and a reservation button.</p></details><a class="big" href="examples/01-bakery.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g3" id="n2" style="--pair:url(examples/previews/02-bars.webp)">
+<div class="row"><h2><span class="idx">02</span>Ticket sales</h2><a aria-label="Link to example 2" href="#n2">D2　#</a></div>
+<p>Compare Friday’s 98 tickets with Saturday’s 100.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Two extra tickets look like a doubling." class="art" role="img"></div><figcaption>Two extra tickets look like a doubling.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The bars share a zero baseline." class="art" role="img"></div><figcaption>The bars share a zero baseline.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Keep both numbers and the two-ticket difference. Compare lengths from zero.</p></details><a class="big" href="examples/02-bars.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g4" id="n3" style="--pair:url(examples/previews/03-jazz.webp)">
+<div class="row"><h2><span class="idx">03</span>Concert poster</h2><a aria-label="Link to example 3" href="#n3">T3 · U1　#</a></div>
+<p>Make the duo’s two-word name readable at a glance.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Letter spacing obscures the word boundary." class="art" role="img"></div><figcaption>Letter spacing obscures the word boundary.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="Each word has its own line." class="art" role="img"></div><figcaption>Each word has its own line.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Set Белый and Шум on separate lines. Preserve the vinyl record, date and orange background.</p></details><a class="big" href="examples/03-jazz.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g1" id="n4" style="--pair:url(examples/previews/04-seats.webp)">
+<div class="row"><h2><span class="idx">04</span>Seat selection</h2><a aria-label="Link to example 4" href="#n4">U6　#</a></div>
+<p>Keep the seat map and the current selection.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Color is the only cue." class="art" role="img"></div><figcaption>Color is the only cue.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="Crosses mark occupied seats and a tick marks yours." class="art" role="img"></div><figcaption>Crosses mark occupied seats and a tick marks yours.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Repeat the symbols in the legend. Check the map without color.</p></details><a class="big" href="examples/04-seats.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g4" id="n5" style="--pair:url(examples/previews/05-coffee.webp)">
+<div class="row"><h2><span class="idx">05</span>Coffee packaging</h2><a aria-label="Link to example 5" href="#n5">R1 · R3　#</a></div>
+<p>Compare three colors for one 250 g Kenyan coffee.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Two packs change the country or weight." class="art" role="img"></div><figcaption>Two packs change the country or weight.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="All three packs match the product." class="art" role="img"></div><figcaption>All three packs match the product.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Restore Kenya on yellow and 250 g on purple. Keep the three colorways.</p></details><a class="big" href="examples/05-coffee.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g5" id="n6" style="--pair:url(examples/previews/06-pitch.webp)">
+<div class="row"><h2><span class="idx">06</span>Decision slide</h2><a aria-label="Link to example 6" href="#n6">P1 · P2 · S3　#</a></div>
+<p>Propose a two-week trial of an evening shift.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Three equal tiles hide the decision." class="art" role="img"></div><figcaption>Three equal tiles hide the decision.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The headline gives the proposal and the dots show demand." class="art" role="img"></div><figcaption>The headline gives the proposal and the dots show demand.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Keep the 38 late orders out of 50 and the one-location, seven-day caveat.</p></details><a class="big" href="examples/06-pitch.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g2" id="n7" style="--pair:url(examples/previews/07-shadows.webp)">
+<div class="row"><h2><span class="idx">07</span>Sunlight</h2><a aria-label="Link to example 7" href="#n7">A6　#</a></div>
+<p>Two trees stand on level ground with one sun.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Their shadows converge." class="art" role="img"></div><figcaption>Their shadows converge.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="Both shadows point away from the sun." class="art" role="img"></div><figcaption>Both shadows point away from the sun.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Redirect the right shadow only. Preserve the silhouettes.</p></details><a class="big" href="examples/07-shadows.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g1" id="n8" style="--pair:url(examples/previews/08-payment.webp)">
+<div class="row"><h2><span class="idx">08</span>Payment failure</h2><a aria-label="Link to example 8" href="#n8">U3 · S4　#</a></div>
+<p>Explain a declined payment with no debit.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="A green tick promises success." class="art" role="img"></div><figcaption>A green tick promises success.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The screen says the money stayed on the card." class="art" role="img"></div><figcaption>The screen says the money stayed on the card.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Name the failure and offer a retry. Confirm the transaction state before promising a refund or retry.</p></details><a class="big" href="examples/08-payment.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g3" id="n9" style="--pair:url(examples/previews/09-route.webp)">
+<div class="row"><h2><span class="idx">09</span>Shuttle map</h2><a aria-label="Link to example 9" href="#n9">D3 · T2　#</a></div>
+<p>Show a one-way shuttle from the metro to the pier.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Both arrows point to the metro." class="art" role="img"></div><figcaption>Both arrows point to the metro.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The route points to the pier." class="art" role="img"></div><figcaption>The route points to the pier.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Reverse both arrows. Preserve the stops and the 12-minute journey.</p></details><a class="big" href="examples/09-route.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g1" id="n10" style="--pair:url(examples/previews/10-schedule.webp)">
+<div class="row"><h2><span class="idx">10</span>Festival schedule</h2><a aria-label="Link to example 10" href="#n10">U1 · U4 · T6　#</a></div>
+<p>Two walking tours depart from different places.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Truncation makes the tours look identical." class="art" role="img"></div><figcaption>Truncation makes the tours look identical.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="Both departure points are readable." class="art" role="img"></div><figcaption>Both departure points are readable.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Wrap the station and pier details onto a second line. Keep the times, buttons and type size.</p></details><a class="big" href="examples/10-schedule.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g2" id="n11" style="--pair:url(examples/previews/11-cats.webp)">
+<div class="row"><h2><span class="idx">11</span>Shelter poster</h2><a aria-label="Link to example 11" href="#n11">A8　#</a></div>
+<p>Find homes for three orange cats and two gray cats.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="There are five cats but only two orange ones." class="art" role="img"></div><figcaption>There are five cats but only two orange ones.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The color counts match the brief." class="art" role="img"></div><figcaption>The color counts match the brief.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Recolor the center cat. Keep the expressions and collars.</p></details><a class="big" href="examples/11-cats.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g3" id="n12" style="--pair:url(examples/previews/12-trend.webp)">
+<div class="row"><h2><span class="idx">12</span>Late deliveries</h2><a aria-label="Link to example 12" href="#n12">S4 · D4　#</a></div>
+<p>Show how a delay rate changed from 8% to 12%.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="A green arrow celebrates more delays." class="art" role="img"></div><figcaption>A green arrow celebrates more delays.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The deterioration is explicit." class="art" role="img"></div><figcaption>The deterioration is explicit.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Show a rise of four percentage points. The relative increase of 50% is also correct but needs context.</p></details><a class="big" href="examples/12-trend.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g3" id="n13" style="--pair:url(examples/previews/13-bubbles.webp)">
+<div class="row"><h2><span class="idx">13</span>City participation</h2><a aria-label="Link to example 13" href="#n13">D1　#</a></div>
+<p>Encode 20 and 40 participants by circle area.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Double the radius gives four times the area." class="art" role="img"></div><figcaption>Double the radius gives four times the area.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="Area doubles with attendance." class="art" role="img"></div><figcaption>Area doubles with attendance.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Multiply the first radius by the square root of two. Keep the data and labels.</p></details><a class="big" href="examples/13-bubbles.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g4" id="n14" style="--pair:url(examples/previews/14-ticket.webp)">
+<div class="row"><h2><span class="idx">14</span>Train ticket</h2><a aria-label="Link to example 14" href="#n14">T2 · U1　#</a></div>
+<p>Boarding is at 18:10 and departure at 18:40.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="The train leaves before boarding." class="art" role="img"></div><figcaption>The train leaves before boarding.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The two times are correctly assigned." class="art" role="img"></div><figcaption>The two times are correctly assigned.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Swap the time labels and preserve carriage 03 and seat 16.</p></details><a class="big" href="examples/14-ticket.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g1" id="n15" style="--pair:url(examples/previews/15-pottery.webp)">
+<div class="row"><h2><span class="idx">15</span>Pottery workshop</h2><a aria-label="Link to example 15" href="#n15">S3 · U1 · U6　#</a></div>
+<p>Help visitors choose the next class.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="A pale button sits under a vague slogan." class="art" role="img"></div><figcaption>A pale button sits under a vague slogan.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="Readers can see the activity, date and price." class="art" role="img"></div><figcaption>Readers can see the activity, date and price.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Show the cup-making class, June 6 at noon and 3,200 ₽. Keep the still life.</p></details><a class="big" href="examples/15-pottery.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g2" id="n16" style="--pair:url(examples/previews/16-juice.webp)">
+<div class="row"><h2><span class="idx">16</span>Orange juice</h2><a aria-label="Link to example 16" href="#n16">A7　#</a></div>
+<p>A tilted glass is held still in a level shot.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="The liquid tilts with the glass." class="art" role="img"></div><figcaption>The liquid tilts with the glass.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The liquid surface stays horizontal." class="art" role="img"></div><figcaption>The liquid surface stays horizontal.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Correct only the liquid level. Keep the glass and straw at their original angles.</p></details><a class="big" href="examples/16-juice.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g2" id="n17" style="--pair:url(examples/previews/17-bike.webp)">
+<div class="row"><h2><span class="idx">17</span>Bicycle</h2><a aria-label="Link to example 17" href="#n17">A5 · A4　#</a></div>
+<p>Draw a chain-driven bike from the drive side.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="The chain ends short of the rear wheel." class="art" role="img"></div><figcaption>The chain ends short of the rear wheel.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The chain links both sprockets." class="art" role="img"></div><figcaption>The chain links both sprockets.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Trace the top and bottom runs to the rear axle. Preserve the frame.</p></details><a class="big" href="examples/17-bike.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g2" id="n18" style="--pair:url(examples/previews/18-mirror.webp)">
+<div class="row"><h2><span class="idx">18</span>Lighthouse</h2><a aria-label="Link to example 18" href="#n18">A6　#</a></div>
+<p>A complete reflection is visible in still water.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="A red stripe disappears in the water." class="art" role="img"></div><figcaption>A red stripe disappears in the water.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The stripe appears in the reflection." class="art" role="img"></div><figcaption>The stripe appears in the reflection.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Mirror the stripe at the same distance from the shore. Keep the ripples.</p></details><a class="big" href="examples/18-mirror.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g2" id="n19" style="--pair:url(examples/previews/19-kettle.webp)">
+<div class="row"><h2><span class="idx">19</span>Teapot</h2><a aria-label="Link to example 19" href="#n19">A4 · A5　#</a></div>
+<p>Draw a teapot with a loop handle.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="The handle is a solid disc." class="art" role="img"></div><figcaption>The handle is a solid disc.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="There is space to grip it." class="art" role="img"></div><figcaption>There is space to grip it.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Open the inside of the loop and verify both joints. Preserve the pattern.</p></details><a class="big" href="examples/19-kettle.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g2" id="n20" style="--pair:url(examples/previews/20-clock.webp)">
+<div class="row"><h2><span class="idx">20</span>Wristwatch</h2><a aria-label="Link to example 20" href="#n20">T2 · A4　#</a></div>
+<p>The start time is 10:10.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="The hands show a different time." class="art" role="img"></div><figcaption>The hands show a different time.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="Both displays agree." class="art" role="img"></div><figcaption>Both displays agree.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Move the minute hand to two and the hour hand just past ten.</p></details><a class="big" href="examples/20-clock.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g2" id="n21" style="--pair:url(examples/previews/21-shelf.webp)">
+<div class="row"><h2><span class="idx">21</span>Still life</h2><a aria-label="Link to example 21" href="#n21">A7　#</a></div>
+<p>Set the pot on the same shelf as the books.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="The pot floats above its shadow." class="art" role="img"></div><figcaption>The pot floats above its shadow.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The base meets the shelf." class="art" role="img"></div><figcaption>The base meets the shelf.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Lower the plant and pot together. Leave the books and shelf alone.</p></details><a class="big" href="examples/21-shelf.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g2" id="n22" style="--pair:url(examples/previews/22-kite.webp)">
+<div class="row"><h2><span class="idx">22</span>Kite</h2><a aria-label="Link to example 22" href="#n22">A3 · A4　#</a></div>
+<p>Connect a flying kite to the reel.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="The string breaks in midair." class="art" role="img"></div><figcaption>The string breaks in midair.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="A continuous line reaches the reel." class="art" role="img"></div><figcaption>A continuous line reaches the reel.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Join the string with a smooth curve. Keep the bows on the tail.</p></details><a class="big" href="examples/22-kite.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g1" id="n23" style="--pair:url(examples/previews/23-search.webp)">
+<div class="row"><h2><span class="idx">23</span>Book search</h2><a aria-label="Link to example 23" href="#n23">U3　#</a></div>
+<p>The catalog failed to respond to a query.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="A network error looks like zero results." class="art" role="img"></div><figcaption>A network error looks like zero results.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The query stays visible and a retry is offered." class="art" role="img"></div><figcaption>The query stays visible and a retry is offered.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Separate failure from empty results. Retain the reader’s search term.</p></details><a class="big" href="examples/23-search.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g1" id="n24" style="--pair:url(examples/previews/24-email.webp)">
+<div class="row"><h2><span class="idx">24</span>Newsletter</h2><a aria-label="Link to example 24" href="#n24">U3 · U6　#</a></div>
+<p>An email address is missing the @ sign.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Only a red outline signals an error." class="art" role="img"></div><figcaption>Only a red outline signals an error.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="A message identifies the missing character." class="art" role="img"></div><figcaption>A message identifies the missing character.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Keep the input and explain where to add the sign. Color alone is insufficient.</p></details><a class="big" href="examples/24-email.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g1" id="n25" style="--pair:url(examples/previews/25-switch.webp)">
+<div class="row"><h2><span class="idx">25</span>Call settings</h2><a aria-label="Link to example 25" href="#n25">U6　#</a></div>
+<p>The microphone is off while sound and camera are on.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Only switch colors change." class="art" role="img"></div><figcaption>Only switch colors change.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="Position and text also indicate state." class="art" role="img"></div><figcaption>Position and text also indicate state.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Move the microphone thumb left. Label the three states.</p></details><a class="big" href="examples/25-switch.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g1" id="n26" style="--pair:url(examples/previews/26-table.webp)">
+<div class="row"><h2><span class="idx">26</span>Restaurant booking</h2><a aria-label="Link to example 26" href="#n26">S3 · U1　#</a></div>
+<p>Two guests want a table today.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Three brand promises replace available times." class="art" role="img"></div><figcaption>Three brand promises replace available times.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="Guests see three confirmed slots." class="art" role="img"></div><figcaption>Guests see three confirmed slots.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Show 18:00, 19:30 and 21:00 and preserve the illustration.</p></details><a class="big" href="examples/26-table.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g1" id="n27" style="--pair:url(examples/previews/27-plans.webp)">
+<div class="row"><h2><span class="idx">27</span>Studio pricing</h2><a aria-label="Link to example 27" href="#n27">U1 · T2　#</a></div>
+<p>Compare monthly and annual billing.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="The prices cover different periods." class="art" role="img"></div><figcaption>The prices cover different periods.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="Both options show the monthly equivalent." class="art" role="img"></div><figcaption>Both options show the monthly equivalent.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Retain the 6,000 ₽ upfront charge beside the 500 ₽ monthly equivalent.</p></details><a class="big" href="examples/27-plans.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g1" id="n28" style="--pair:url(examples/previews/28-files.webp)">
+<div class="row"><h2><span class="idx">28</span>File export</h2><a aria-label="Link to example 28" href="#n28">U1 · U2　#</a></div>
+<p>Choose a file for printing, presenting or analysis.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Three arrows hide the file formats." class="art" role="img"></div><figcaption>Three arrows hide the file formats.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="Each download names its format." class="art" role="img"></div><figcaption>Each download names its format.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Label the buttons PDF, PPTX and CSV. Verify downloads separately in the live product.</p></details><a class="big" href="examples/28-files.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g1" id="n29" style="--pair:url(examples/previews/29-delete.webp)">
+<div class="row"><h2><span class="idx">29</span>Delete a draft</h2><a aria-label="Link to example 29" href="#n29">U1 · U2　#</a></div>
+<p>Deleting the North draft is irreversible.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="A generic Yes conceals the action." class="art" role="img"></div><figcaption>A generic Yes conceals the action.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The draft and consequence are explicit." class="art" role="img"></div><figcaption>The draft and consequence are explicit.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Name the draft and the destructive action. Keep Cancel available.</p></details><a class="big" href="examples/29-delete.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g3" id="n30" style="--pair:url(examples/previews/30-missing.webp)">
+<div class="row"><h2><span class="idx">30</span>Missing observations</h2><a aria-label="Link to example 30" href="#n30">D1 · D2　#</a></div>
+<p>The museum counter failed in March.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="The chart invents a March reading." class="art" role="img"></div><figcaption>The chart invents a March reading.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="A gap marks unavailable data." class="art" role="img"></div><figcaption>A gap marks unavailable data.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Remove the March point and break the line. An unknown value is neither zero nor an observed average.</p></details><a class="big" href="examples/30-missing.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g3" id="n31" style="--pair:url(examples/previews/31-donut.webp)">
+<div class="row"><h2><span class="idx">31</span>Budget shares</h2><a aria-label="Link to example 31" href="#n31">D1　#</a></div>
+<p>Show a 60/30/10 split.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Three equal slices contradict the legend." class="art" role="img"></div><figcaption>Three equal slices contradict the legend.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The angles match the actual shares." class="art" role="img"></div><figcaption>The angles match the actual shares.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Place boundaries at 60% and 90% of a full turn. The final segment covers 36 degrees.</p></details><a class="big" href="examples/31-donut.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g3" id="n32" style="--pair:url(examples/previews/32-cost.webp)">
+<div class="row"><h2><span class="idx">32</span>Cost estimate</h2><a aria-label="Link to example 32" href="#n32">T5 · T3　#</a></div>
+<p>Compare amounts in rubles down to the kopeck.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Digits shift from row to row." class="art" role="img"></div><figcaption>Digits shift from row to row.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="Decimal separators align." class="art" role="img"></div><figcaption>Decimal separators align.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Use two decimal places, tabular digits, thousands separators and right alignment.</p></details><a class="big" href="examples/32-cost.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g3" id="n33" style="--pair:url(examples/previews/33-forecast.webp)">
+<div class="row"><h2><span class="idx">33</span>Sales forecast</h2><a aria-label="Link to example 33" href="#n33">D2 · D4　#</a></div>
+<p>Distinguish three recorded months from two projections.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Future sales look final." class="art" role="img"></div><figcaption>Future sales look final.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="A dashed line and label identify the forecast." class="art" role="img"></div><figcaption>A dashed line and label identify the forecast.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Keep values and dates. Change the marks at the boundary between actuals and projections.</p></details><a class="big" href="examples/33-forecast.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g3" id="n34" style="--pair:url(examples/previews/34-capacity.webp)">
+<div class="row"><h2><span class="idx">34</span>Room capacity</h2><a aria-label="Link to example 34" href="#n34">D1 · T2　#</a></div>
+<p>Nine of twelve places are occupied.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Only the three remaining spots are filled in." class="art" role="img"></div><figcaption>Only the three remaining spots are filled in.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="Nine cells match the stated count." class="art" role="img"></div><figcaption>Nine cells match the stated count.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Check what a filled cell represents. Preserve the three remaining places.</p></details><a class="big" href="examples/34-capacity.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g3" id="n35" style="--pair:url(examples/previews/35-labels.webp)">
+<div class="row"><h2><span class="idx">35</span>Crossing lines</h2><a aria-label="Link to example 35" href="#n35">T2 · D4　#</a></div>
+<p>South rises from 10 to 40 while North drops from 40 to 20.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="End labels switch after the lines cross." class="art" role="img"></div><figcaption>End labels switch after the lines cross.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="Each end label follows the correct line." class="art" role="img"></div><figcaption>Each end label follows the correct line.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Follow each series from its starting point. Swap only the right labels.</p></details><a class="big" href="examples/35-labels.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g3" id="n36" style="--pair:url(examples/previews/36-poll.webp)">
+<div class="row"><h2><span class="idx">36</span>Audience poll</h2><a aria-label="Link to example 36" href="#n36">D4 · P1　#</a></div>
+<p>Five out of 120 attendees replied. Four would return.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Five answers stand in for the whole audience." class="art" role="img"></div><figcaption>Five answers stand in for the whole audience.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The result identifies its denominator." class="art" role="img"></div><figcaption>The result identifies its denominator.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Report four of five respondents, then show how few of the 120 guests replied.</p></details><a class="big" href="examples/36-poll.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g4" id="n37" style="--pair:url(examples/previews/37-lemon.webp)">
+<div class="row"><h2><span class="idx">37</span>Lemon soda</h2><a aria-label="Link to example 37" href="#n37">R2 · T2　#</a></div>
+<p>Borrow the visual style from a cherry soda label.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="The reference fruit came along too." class="art" role="img"></div><figcaption>The reference fruit came along too.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The fruit matches the flavor." class="art" role="img"></div><figcaption>The fruit matches the flavor.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Replace the cherries with a lemon slice. Preserve the can, type and volume.</p></details><a class="big" href="examples/37-lemon.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g4" id="n38" style="--pair:url(examples/previews/38-tea.webp)">
+<div class="row"><h2><span class="idx">38</span>Tea collection</h2><a aria-label="Link to example 38" href="#n38">R1 · T1　#</a></div>
+<p>Package mint, chamomile and rosehip tea.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Two blends share the same name." class="art" role="img"></div><figcaption>Two blends share the same name.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="Each label matches its plant." class="art" role="img"></div><figcaption>Each label matches its plant.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Correct the center pack only. A shared layout helps the product line.</p></details><a class="big" href="examples/38-tea.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g4" id="n39" style="--pair:url(examples/previews/39-magazine.webp)">
+<div class="row"><h2><span class="idx">39</span>Magazine cover</h2><a aria-label="Link to example 39" href="#n39">T3 · U1　#</a></div>
+<p>Lead with night trains and keep both secondary stories.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Three headlines compete equally." class="art" role="img"></div><figcaption>Three headlines compete equally.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="One story leads the issue." class="art" role="img"></div><figcaption>One story leads the issue.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Enlarge the lead and group the other teasers below it. Preserve the masthead.</p></details><a class="big" href="examples/39-magazine.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g4" id="n40" style="--pair:url(examples/previews/40-yo.webp)">
+<div class="row"><h2><span class="idx">40</span>Cinema sign</h2><a aria-label="Link to example 40" href="#n40">T1 · T4　#</a></div>
+<p>The approved name is ЁЛКИ.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="The dots above Ё disappeared." class="art" role="img"></div><figcaption>The dots above Ё disappeared.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The sign matches the official spelling." class="art" role="img"></div><figcaption>The sign matches the official spelling.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Restore Ё here because the brand specifies it. Do not generalize this rule to every Russian text.</p></details><a class="big" href="examples/40-yo.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g4" id="n41" style="--pair:url(examples/previews/41-currency.webp)">
+<div class="row"><h2><span class="idx">41</span>Poster price</h2><a aria-label="Link to example 41" href="#n41">T3 · T6　#</a></div>
+<p>Keep the 1,800 ₽ workshop fee together.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="The ruble sign wraps onto its own line." class="art" role="img"></div><figcaption>The ruble sign wraps onto its own line.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="Amount and currency stay together." class="art" role="img"></div><figcaption>Amount and currency stay together.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Use nonbreaking spaces and verify wrapping after future price changes.</p></details><a class="big" href="examples/41-currency.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g4" id="n42" style="--pair:url(examples/previews/42-tote.webp)">
+<div class="row"><h2><span class="idx">42</span>Museum tote</h2><a aria-label="Link to example 42" href="#n42">R2 · R3　#</a></div>
+<p>Transfer a graphic mark from a poster onto a bag.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="The old exhibition date was copied too." class="art" role="img"></div><figcaption>The old exhibition date was copied too.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="Only the requested mark remains." class="art" role="img"></div><figcaption>Only the requested mark remains.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Remove the date from the bag, keeping it on the poster. Check the handles and the print.</p></details><a class="big" href="examples/42-tote.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g4" id="n43" style="--pair:url(examples/previews/43-night.webp)">
+<div class="row"><h2><span class="idx">43</span>Night run</h2><a aria-label="Link to example 43" href="#n43">U6 · T3　#</a></div>
+<p>The start time must be legible in a feed.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="The date fades into a bright glow." class="art" role="img"></div><figcaption>The date fades into a bright glow.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The time sits on a solid dark area." class="art" role="img"></div><figcaption>The time sits on a solid dark area.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Move the date and time. Preserve the glow and title.</p></details><a class="big" href="examples/43-night.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g5" id="n44" style="--pair:url(examples/previews/44-approval.webp)">
+<div class="row"><h2><span class="idx">44</span>Approval flow</h2><a aria-label="Link to example 44" href="#n44">D3 · P2　#</a></div>
+<p>Only approved work can be published.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Both branches lead to publication." class="art" role="img"></div><figcaption>Both branches lead to publication.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="Rejection leads to revision." class="art" role="img"></div><figcaption>Rejection leads to revision.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Repair the lower branch and follow both paths to their outcomes.</p></details><a class="big" href="examples/44-approval.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g5" id="n45" style="--pair:url(examples/previews/45-story.webp)">
+<div class="row"><h2><span class="idx">45</span>Slide order</h2><a aria-label="Link to example 45" href="#n45">P1 · P2　#</a></div>
+<p>Lead from a queue problem to a measurement and proposal.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="The solution precedes the explanation." class="art" role="img"></div><figcaption>The solution precedes the explanation.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="Question, observation and proposal follow in order." class="art" role="img"></div><figcaption>Question, observation and proposal follow in order.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Reorder the three slides. Keep their individual claims.</p></details><a class="big" href="examples/45-story.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g5" id="n46" style="--pair:url(examples/previews/46-cause.webp)">
+<div class="row"><h2><span class="idx">46</span>Research headline</h2><a aria-label="Link to example 46" href="#n46">P1 · D4　#</a></div>
+<p>Orders rose from 200 to 240 in the month the menu changed.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="The title attributes the increase to the menu." class="art" role="img"></div><figcaption>The title attributes the increase to the menu.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The headline reports the observed change." class="art" role="img"></div><figcaption>The headline reports the observed change.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Keep the 20% increase, timing and absence of a control group. Drop the causal claim.</p></details><a class="big" href="examples/46-cause.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g5" id="n47" style="--pair:url(examples/previews/47-timeline.webp)">
+<div class="row"><h2><span class="idx">47</span>Production timeline</h2><a aria-label="Link to example 47" href="#n47">P2 · D1　#</a></div>
+<p>Planning takes one day, filming five and editing two.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="Equal cards hide the duration of each phase." class="art" role="img"></div><figcaption>Equal cards hide the duration of each phase.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="Eight units show the actual schedule." class="art" role="img"></div><figcaption>Eight units show the actual schedule.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Use a common day scale and preserve the 1:5:2 ratio.</p></details><a class="big" href="examples/47-timeline.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g5" id="n48" style="--pair:url(examples/previews/48-hall.webp)">
+<div class="row"><h2><span class="idx">48</span>Venue directions</h2><a aria-label="Link to example 48" href="#n48">S4 · P2　#</a></div>
+<p>Guide visitors from the entrance between two rows of tables.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="An ornament fills the space meant for directions." class="art" role="img"></div><figcaption>An ornament fills the space meant for directions.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The plan shows a route to the stage." class="art" role="img"></div><figcaption>The plan shows a route to the stage.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Reuse the circles as tables. Mark the entrance, direction and stage.</p></details><a class="big" href="examples/48-hall.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g5" id="n49" style="--pair:url(examples/previews/49-quote.webp)">
+<div class="row"><h2><span class="idx">49</span>Interview slide</h2><a aria-label="Link to example 49" href="#n49">T1 · P1　#</a></div>
+<p>The guest would return only if an evening class were available.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="A shortened quotation loses its condition." class="art" role="img"></div><figcaption>A shortened quotation loses its condition.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The guest’s condition is visible." class="art" role="img"></div><figcaption>The guest’s condition is visible.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Restore the second half of the quotation. Keep attribution intact.</p></details><a class="big" href="examples/49-quote.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<section class="g5" id="n50" style="--pair:url(examples/previews/50-finale.webp)">
+<div class="row"><h2><span class="idx">50</span>Closing slide</h2><a aria-label="Link to example 50" href="#n50">P1 · U1　#</a></div>
+<p>Ask attendees to sign up by May 20.</p><div class="grid"><figure><span class="label">Before</span><div aria-label="A thank-you leaves the next step unclear." class="art" role="img"></div><figcaption>A thank-you leaves the next step unclear.</figcaption></figure>
+<figure><span class="label">After</span><div aria-label="The slide names an action, deadline and address." class="art" role="img"></div><figcaption>The slide names an action, deadline and address.</figcaption></figure>
+</div><div class="side"><details><summary>How to fix it</summary><p>Show the registration address and deadline first. Keep the thank-you as a secondary line.</p></details><a class="big" href="examples/50-finale.png">Open PNG ↗</a><a class="totop" href="#start">Categories ↑</a></div></section>
+<footer><p>Fictional projects and data. Both versions were created to demonstrate the checks. Controls inside the images are static.</p><a href="#start">Back to top ↑</a></footer>
+</main></body></html>

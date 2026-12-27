@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Слопоскоп · 50 примеров до и после</title>
+<meta name="description" content="Как исправить визуальные ошибки в интерфейсах, иллюстрациях, графиках, презентациях и типографике. Бриф и точечные правки для 50 макетов.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#191a19;--bg:#fcfbf7;--line:#d5d4cb;--sub:#585a55;--accent:#ac301a;--tag:#daff67;--wrap:1220px}
+body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.45 Onest,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(100% - 80px,var(--wrap));margin:auto}
+header{padding-top:32px}
+.top, .row, .side, footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand, .code, .idx, .row a, .totop, .label, .big, footer{font:600 14px/1.3 "Liberation Mono",monospace}
+.top{border-bottom:2px solid;padding-bottom:19px}
+.brand,.row a{display:inline-flex;align-items:center;gap:10px}
+.logo{width:37px;height:23px;border:2px solid;display:inline-flex;padding:3px;gap:3px;transform:skewX(-12deg)}
+.logo:before,.logo:after{content:"";flex:1;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px)}
+.logo:after{background:currentColor}
+a{color:inherit;text-underline-offset:.2em}
+a:hover,summary:hover{color:var(--accent)}
+h1,h2,p,figure,fieldset{margin:0}
+h1{font-size:clamp(50px,7vw,100px);font-weight:770;letter-spacing:-.07em;line-height:1.04;margin:36px 0 19px}
+h1 span{color:var(--accent);font-weight:460}
+header p{max-width:740px;font-size:clamp(17px,2vw,21px);line-height:1.4;letter-spacing:-.02em}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:27px}
+label, summary{cursor:pointer}
+label{position:relative;display:flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:8px;font-size:16px;min-height:44px;padding:8px 14px}
+label small{font-size:13px;font-variant-numeric:tabular-nums}
+input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible,label:has(:focus-visible){outline:3px solid #e87522;outline-offset:3px}
+nav{margin:19px 0 28px;color:var(--sub)}
+nav summary{font-size:16px;padding:6px 0}
+.list{columns:3;column-gap:24px;padding-top:12px}
+.list a{display:block;text-decoration:none;padding:6px 0;font-size:16px;break-inside:avoid}
+.list a:hover{text-decoration:underline}
+section{padding:32px 0 48px;border-top:1px solid var(--line);scroll-margin-top:12px}
+.row{align-items:flex-start}
+h2{font-size:clamp(25px,3vw,40px);font-weight:680;letter-spacing:-.045em;line-height:1.14}
+.idx{color:var(--accent);margin-right:12px;font-size:0.65em;font-weight:550;letter-spacing:-.05em}
+.row a{text-decoration:none;min-height:40px;color:var(--sub);flex-shrink:0}
+.row a:hover{text-decoration:underline}
+.code{color:var(--sub)}
+section p{max-width:840px;padding:11px 0 18px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.label{display:inline-block;font-size:15px;padding:4px 10px;margin-bottom:10px;background:var(--ink);color:var(--bg);border-radius:5px}
+figure+figure .label{background:var(--tag);color:#15210c}
+.art{aspect-ratio:8/5;overflow:hidden;border-radius:11px;position:relative;background:#f4f4f2}
+.art::after{content:"";position:absolute;inset:0 auto 0 0;width:203.75%;background:var(--pair) no-repeat center / 100% 100%}
+figure+figure .art::after{left:-103.75%}
+figcaption{line-height:1.35;font-size:clamp(17px,1.52vw,20px);margin-top:11px;letter-spacing:-.016em}
+.side{margin-top:20px;align-items:flex-start}
+.side details{flex:1;max-width:800px}
+.side summary{font-size:16px;font-weight:630;line-height:1.7}
+.side p{padding:8px 0 0;font-size:16px;color:var(--sub)}
+.big,.totop{color:var(--sub);white-space:nowrap;line-height:2;font-weight:430}
+footer{padding:20px 0 46px;border-top:1px solid var(--line);color:var(--sub);font-weight:450}
+footer p{max-width:750px}
+main:has(#f1:checked) :is(section,.list a):not(.g1){display:none}
+main:has(#f2:checked) :is(section,.list a):not(.g2){display:none}
+main:has(#f3:checked) :is(section,.list a):not(.g3){display:none}
+main:has(#f4:checked) :is(section,.list a):not(.g4){display:none}
+main:has(#f5:checked) :is(section,.list a):not(.g5){display:none}
+@media(max-width:850px){main{width:calc(100% - 36px)}.list{columns:2}.grid{gap:16px}.top .code{font-size:12px}}
+@media(max-width:730px){.grid{grid-template-columns:1fr;gap:24px}header{padding-top:19px}
+.top{padding-bottom:14px}.top .code{display:none}h1{font-size:clamp(38px,11vw,70px);margin:24px 0 14px}
+section{padding:24px 0 32px}.filters{gap:6px;margin-top:19px}
+label{font-size:14px;padding:7px 10px;gap:6px;min-height:40px}
+section p{font-size:16px}.side{flex-wrap:wrap;gap:8px}.side details{flex-basis:100%}.row{align-items:baseline;gap:5px;flex-wrap:wrap}
+.row a{min-height:24px;font-size:13px}.list{columns:1}.idx{margin-right:7px}footer{align-items:flex-start;flex-direction:column}
+.brand{font-size:13px}.logo{width:31px;height:20px}.label{margin-bottom:7px}
+}
+@media(prefers-color-scheme:dark){:root{--bg:#191a1b;--ink:#fafaf5;--sub:#bcbfb9;--line:#474946;--accent:#ffa081}}
+@media print{.filters,nav,.totop,.big{display:none}section{break-inside:avoid;display:block!important}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body><main id="start">
+<header><div class="top"><div class="brand"><i class="logo" aria-hidden="true"></i>Слопоскоп</div><a href="en.html" style="margin-left:auto">English</a><a class="code" href="https://github.com/beaverbeard/sloposkop">GitHub ↗</a></div>
+<h1>Было <span>→</span> Стало</h1>
+<p>50 пар учебных макетов. Сравните две версии и раскройте «Как исправить», чтобы увидеть ход правки и узнать, что стоит сохранить.</p>
+</header>
+<div class="filters" role="radiogroup" aria-label="Тема"><label><input id="f0" type="radio" name="topic" checked>Все <small>50</small></label>
+<label><input id="f1" type="radio" name="topic" >Сайты и приложения <small>12</small></label>
+<label><input id="f2" type="radio" name="topic" >Иллюстрации <small>9</small></label>
+<label><input id="f3" type="radio" name="topic" >Данные и схемы <small>11</small></label>
+<label><input id="f4" type="radio" name="topic" >Шрифты и бренды <small>10</small></label>
+<label><input id="f5" type="radio" name="topic" >Презентации <small>8</small></label></div>
+<nav><details><summary>Перейти к примеру</summary><div class="list"><a href="#n1" class="g1">01　Пекарня</a>
+<a href="#n2" class="g3">02　Сравнение продаж</a>
+<a href="#n3" class="g4">03　Афиша концерта</a>
+<a href="#n4" class="g1">04　Билеты в театр</a>
+<a href="#n5" class="g4">05　Пачки кофе</a>
+<a href="#n6" class="g5">06　Слайд для совещания</a>
+<a href="#n7" class="g2">07　Солнечный свет</a>
+<a href="#n8" class="g1">08　Сбой оплаты</a>
+<a href="#n9" class="g3">09　Схема пересадки</a>
+<a href="#n10" class="g1">10　Программа фестиваля</a>
+<a href="#n11" class="g2">11　Плакат приюта</a>
+<a href="#n12" class="g3">12　Отчёт о доставке</a>
+<a href="#n13" class="g3">13　Данные на слайде</a>
+<a href="#n14" class="g4">14　Время на билете</a>
+<a href="#n15" class="g1">15　Запись на занятие</a>
+<a href="#n16" class="g2">16　Апельсиновый сок</a>
+<a href="#n17" class="g2">17　Велосипед</a>
+<a href="#n18" class="g2">18　Отражение маяка</a>
+<a href="#n19" class="g2">19　Чайник</a>
+<a href="#n20" class="g2">20　Наручные часы</a>
+<a href="#n21" class="g2">21　Натюрморт</a>
+<a href="#n22" class="g2">22　Воздушный змей</a>
+<a href="#n23" class="g1">23　Поиск книг</a>
+<a href="#n24" class="g1">24　Подписка на журнал</a>
+<a href="#n25" class="g1">25　Настройки приложения</a>
+<a href="#n26" class="g1">26　Карточка ресторана</a>
+<a href="#n27" class="g1">27　Выбор тарифа</a>
+<a href="#n28" class="g1">28　Экспорт файлов</a>
+<a href="#n29" class="g1">29　Удаление проекта</a>
+<a href="#n30" class="g3">30　Пропуск в статистике</a>
+<a href="#n31" class="g3">31　Доли бюджета</a>
+<a href="#n32" class="g3">32　Смета в рублях</a>
+<a href="#n33" class="g3">33　Прогноз продаж</a>
+<a href="#n34" class="g3">34　Заполняемость зала</a>
+<a href="#n35" class="g3">35　Две линии на графике</a>
+<a href="#n36" class="g3">36　Опрос слушателей</a>
+<a href="#n37" class="g4">37　Этикетка лимонада</a>
+<a href="#n38" class="g4">38　Три вида чая</a>
+<a href="#n39" class="g4">39　Обложка журнала</a>
+<a href="#n40" class="g4">40　Кинотеатр «Ёлки»</a>
+<a href="#n41" class="g4">41　Цена на афише</a>
+<a href="#n42" class="g4">42　Сумка музея</a>
+<a href="#n43" class="g4">43　Ночной забег</a>
+<a href="#n44" class="g5">44　Схема согласования</a>
+<a href="#n45" class="g5">45　Порядок слайдов</a>
+<a href="#n46" class="g5">46　Заголовок исследования</a>
+<a href="#n47" class="g5">47　Календарь запуска</a>
+<a href="#n48" class="g5">48　Карта зала</a>
+<a href="#n49" class="g5">49　Экран с цитатой</a>
+<a href="#n50" class="g5">50　Финальный слайд</a></div></details></nav>
+<section class="g1" id="n1" style="--pair:url(examples/previews/01-bakery.webp)">
+<div class="row"><h2><span class="idx">01</span>Пекарня</h2><a href="#n1" aria-label="Ссылка на пример 1">S3 · U1　#</a></div>
+<p>Пекарня принимает предзаказы на пшеничный хлеб к 17:00. Буханка весит 500 г и стоит 280 ₽. Фирменный цвет остаётся фиолетовым.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Общие обещания заняли первый экран"></div><figcaption>Общие обещания заняли первый экран</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Видно, что купить и когда забрать"></div><figcaption>Видно, что купить и когда забрать</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Сохрани фиолетовый и логотип. Вместо трёх обещаний покажи хлеб, вес, цену, время выпечки и кнопку предзаказа.</p></details><a href="examples/01-bakery.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g3" id="n2" style="--pair:url(examples/previews/02-bars.webp)">
+<div class="row"><h2><span class="idx">02</span>Сравнение продаж</h2><a href="#n2" aria-label="Ссылка на пример 2">D2　#</a></div>
+<p>Сравнить число проданных билетов за два дня. Оба значения и цвета серий сохранены.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Из-за шкалы рост с 98 до 100 выглядит двукратным"></div><figcaption>Из-за шкалы рост с 98 до 100 выглядит двукратным</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="От нуля видна разница в два билета"></div><figcaption>От нуля видна разница в два билета</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Верни столбцам общий ноль. Сохрани значения 98 и 100 и подпись о двух дополнительных билетах.</p></details><a href="examples/02-bars.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g4" id="n3" style="--pair:url(examples/previews/03-jazz.webp)">
+<div class="row"><h2><span class="idx">03</span>Афиша концерта</h2><a href="#n3" aria-label="Ссылка на пример 3">T3 · U1　#</a></div>
+<p>С первого взгляда прочитать название дуэта «Белый шум». Оставить пластинку, цвет и дату.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Из-за разрядки два слова слились в одно"></div><figcaption>Из-за разрядки два слова слились в одно</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Каждое слово заняло свою строку"></div><figcaption>Каждое слово заняло свою строку</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Набери «Белый» и «Шум» на отдельных строках. Оставь пластинку справа и не трогай дату.</p></details><a href="examples/03-jazz.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g1" id="n4" style="--pair:url(examples/previews/04-seats.webp)">
+<div class="row"><h2><span class="idx">04</span>Билеты в театр</h2><a href="#n4" aria-label="Ссылка на пример 4">U6　#</a></div>
+<p>Сохранить выбранное место и расположение кресел. Продублировать цвет символами в зале и в легенде.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Статус мест показан только цветом"></div><figcaption>Статус мест показан только цветом</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Крестик — занято, галочка — ваш выбор"></div><figcaption>Крестик — занято, галочка — ваш выбор</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Отметь занятые места крестиками, выбранное — галочкой. Повтори обозначения в легенде.</p></details><a href="examples/04-seats.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g4" id="n5" style="--pair:url(examples/previews/05-coffee.webp)">
+<div class="row"><h2><span class="idx">05</span>Пачки кофе</h2><a href="#n5" aria-label="Ссылка на пример 5">R1 · R3　#</a></div>
+<p>Сравнить три варианта цвета упаковки одной позиции. В паспорте товара указаны «Кения», 250 г и артикул К-08.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="На двух пачках изменились страна или вес"></div><figcaption>На двух пачках изменились страна или вес</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Все три варианта — Кения, 250 г"></div><figcaption>Все три варианта — Кения, 250 г</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Верни Кению на жёлтую пачку и 250 г на сиреневую. Цвета и артикул остаются прежними.</p></details><a href="examples/05-coffee.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g5" id="n6" style="--pair:url(examples/previews/06-pitch.webp)">
+<div class="row"><h2><span class="idx">06</span>Слайд для совещания</h2><a href="#n6" aria-label="Ссылка на пример 6">P1 · P2 · S3　#</a></div>
+<p>Обсудить пробный запуск вечерней смены. Сохранить число заказов, период наблюдения и ограничение выборки.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Три равных блока прячут решение"></div><figcaption>Три равных блока прячут решение</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="В заголовке — предложение, ниже — аргумент"></div><figcaption>В заголовке — предложение, ниже — аргумент</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Вынеси предложение о двухнедельной проверке в заголовок. Покажи 38 из 50 заказов и сохрани оговорку про одну точку и семь дней.</p></details><a href="examples/06-pitch.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g2" id="n7" style="--pair:url(examples/previews/07-shadows.webp)">
+<div class="row"><h2><span class="idx">07</span>Солнечный свет</h2><a href="#n7" aria-label="Ссылка на пример 7">A6　#</a></div>
+<p>Плакат с одним солнцем и ровной площадкой. Сохранить положение деревьев и стилизованные силуэты.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="У соседних деревьев тени идут навстречу"></div><figcaption>У соседних деревьев тени идут навстречу</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Обе тени направлены от солнца"></div><figcaption>Обе тени направлены от солнца</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Разверни только тень правого дерева. Не меняй стволы и положение солнца.</p></details><a href="examples/07-shadows.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g1" id="n8" style="--pair:url(examples/previews/08-payment.webp)">
+<div class="row"><h2><span class="idx">08</span>Сбой оплаты</h2><a href="#n8" aria-label="Ссылка на пример 8">U3 · S4　#</a></div>
+<p>После отказа банка известно, что списания не было. Макет должен объяснить, можно ли повторить оплату.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Зелёная галочка обещает успех при сбое"></div><figcaption>Зелёная галочка обещает успех при сбое</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Видно, что деньги на месте и можно повторить платёж"></div><figcaption>Видно, что деньги на месте и можно повторить платёж</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Убери знак успеха. Объясни, что платёж не прошёл, деньги остались на карте и оплату можно повторить.</p></details><a href="examples/08-payment.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g3" id="n9" style="--pair:url(examples/previews/09-route.webp)">
+<div class="row"><h2><span class="idx">09</span>Схема пересадки</h2><a href="#n9" aria-label="Ссылка на пример 9">D3 · T2　#</a></div>
+<p>Показать односторонний шаттл от метро до причала. Не менять маршрут, остановки и время в пути.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Стрелки ведут от причала к метро"></div><figcaption>Стрелки ведут от причала к метро</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Обе стрелки ведут к причалу"></div><figcaption>Обе стрелки ведут к причалу</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Разверни обе стрелки в сторону причала. Не меняй остановки и длительность поездки.</p></details><a href="examples/09-route.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g1" id="n10" style="--pair:url(examples/previews/10-schedule.webp)">
+<div class="row"><h2><span class="idx">10</span>Программа фестиваля</h2><a href="#n10" aria-label="Ссылка на пример 10">U1 · U4 · T6　#</a></div>
+<p>Две прогулки начинаются в разных местах. Дать прочитать обе точки сбора, сохранить крупный шрифт и время.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="После обрезки обе прогулки выглядят одинаково"></div><figcaption>После обрезки обе прогулки выглядят одинаково</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Видно, откуда начинается каждая прогулка"></div><figcaption>Видно, откуда начинается каждая прогулка</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Перенеси точку сбора на вторую строку. Сохрани размер букв, время и положение кнопок.</p></details><a href="examples/10-schedule.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g2" id="n11" style="--pair:url(examples/previews/11-cats.webp)">
+<div class="row"><h2><span class="idx">11</span>Плакат приюта</h2><a href="#n11" aria-label="Ссылка на пример 11">A8　#</a></div>
+<p>Приют ищет дом трём рыжим и двум серым котам. Сверить количество по окрасам, оставить характеры героев.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Котов пять, но одного рыжего не хватает"></div><figcaption>Котов пять, но одного рыжего не хватает</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Три рыжих и два серых, как в задании"></div><figcaption>Три рыжих и два серых, как в задании</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Перекрась центрального кота в рыжий. Сохрани выражения мордочек и цвета ошейников.</p></details><a href="examples/11-cats.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g3" id="n12" style="--pair:url(examples/previews/12-trend.webp)">
+<div class="row"><h2><span class="idx">12</span>Отчёт о доставке</h2><a href="#n12" aria-label="Ссылка на пример 12">S4 · D4　#</a></div>
+<p>Цель отдела — снижать долю опозданий. Указать изменение с 8% до 12% в процентных пунктах.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Зелёная стрелка хвалит рост опозданий"></div><figcaption>Зелёная стрелка хвалит рост опозданий</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Опозданий стало больше на 4 п. п."></div><figcaption>Опозданий стало больше на 4 п. п.</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Покажи ухудшение словами и цветом. Рост с 8% до 12% можно честно выразить и как 50% относительно исходного значения, и как 4 процентных пункта.</p></details><a href="examples/12-trend.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g3" id="n13" style="--pair:url(examples/previews/13-bubbles.webp)">
+<div class="row"><h2><span class="idx">13</span>Данные на слайде</h2><a href="#n13" aria-label="Ссылка на пример 13">D1　#</a></div>
+<p>Площадь круга должна показывать число участников. Сохранить исходные значения и размер первого круга.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Участников вдвое больше, а площадь выросла вчетверо"></div><figcaption>Участников вдвое больше, а площадь выросла вчетверо</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Площадь круга выросла вдвое, как и число участников"></div><figcaption>Площадь круга выросла вдвое, как и число участников</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Оставь первый круг как есть. Радиус второго должен быть больше в √2 раза, тогда площадь вырастет вдвое.</p></details><a href="examples/13-bubbles.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g4" id="n14" style="--pair:url(examples/previews/14-ticket.webp)">
+<div class="row"><h2><span class="idx">14</span>Время на билете</h2><a href="#n14" aria-label="Ссылка на пример 14">T2 · U1　#</a></div>
+<p>Сверить билет с расписанием. Посадка начинается в 18:10, поезд отправляется в 18:40. Вагон и место защищены от правок.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Поезд уезжает за полчаса до посадки"></div><figcaption>Поезд уезжает за полчаса до посадки</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Сначала посадка, через полчаса отправление"></div><figcaption>Сначала посадка, через полчаса отправление</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Поменяй время местами. Посадка должна быть в 18:10, отправление в 18:40. Проверь вагон 03 и место 16.</p></details><a href="examples/14-ticket.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g1" id="n15" style="--pair:url(examples/previews/15-pottery.webp)">
+<div class="row"><h2><span class="idx">15</span>Запись на занятие</h2><a href="#n15" aria-label="Ссылка на пример 15">S3 · U1 · U6　#</a></div>
+<p>Человек выбирает занятие по керамике. Ближайшая группа собирается 6 июня в 12:00. Цена — 3 200 ₽. Сохранить авторский натюрморт.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Слоган вместо условий, кнопку трудно прочитать"></div><figcaption>Слоган вместо условий, кнопку трудно прочитать</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Дата, цена и действие собраны вместе"></div><figcaption>Дата, цена и действие собраны вместе</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Вынеси на первый экран результат занятия, дату, время и цену. Сделай кнопку «Записаться» контрастной. Оставь кувшин и чашку.</p></details><a href="examples/15-pottery.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g2" id="n16" style="--pair:url(examples/previews/16-juice.webp)">
+<div class="row"><h2><span class="idx">16</span>Апельсиновый сок</h2><a href="#n16" aria-label="Ссылка на пример 16">A7　#</a></div>
+<p>Нарисовать стакан, который держат неподвижно под углом. Камера стоит ровно.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Сок наклонился вместе со стаканом"></div><figcaption>Сок наклонился вместе со стаканом</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Поверхность сока осталась горизонтальной"></div><figcaption>Поверхность сока осталась горизонтальной</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Сверь поверхность с линией горизонта. Поверни только границу жидкости, сохрани наклон стакана и трубочки.</p></details><a href="examples/16-juice.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g2" id="n17" style="--pair:url(examples/previews/17-bike.webp)">
+<div class="row"><h2><span class="idx">17</span>Велосипед</h2><a href="#n17" aria-label="Ссылка на пример 17">A5 · A4　#</a></div>
+<p>Показать односкоростной велосипед с цепным приводом со стороны цепи.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Педали не соединены с задним колесом"></div><figcaption>Педали не соединены с задним колесом</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Цепь связывает обе звёздочки"></div><figcaption>Цепь связывает обе звёздочки</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Доведи цепь до оси заднего колеса. Сверь участки сверху и снизу, оставь раму на месте.</p></details><a href="examples/17-bike.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g2" id="n18" style="--pair:url(examples/previews/18-mirror.webp)">
+<div class="row"><h2><span class="idx">18</span>Отражение маяка</h2><a href="#n18" aria-label="Ссылка на пример 18">A6　#</a></div>
+<p>Прямой вид на маяк у кромки спокойной воды. Под ним показано полное отражение.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="В отражении исчезла красная полоса"></div><figcaption>В отражении исчезла красная полоса</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Полоса видна и в воде"></div><figcaption>Полоса видна и в воде</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Верни полосу в отражённую башню на таком же расстоянии от берега. Сохрани свет и рябь.</p></details><a href="examples/18-mirror.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g2" id="n19" style="--pair:url(examples/previews/19-kettle.webp)">
+<div class="row"><h2><span class="idx">19</span>Чайник</h2><a href="#n19" aria-label="Ссылка на пример 19">A4 · A5　#</a></div>
+<p>Нарисовать чайник с открытой ручкой-петлёй. За ней должен быть виден фон.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Ручка приросла к стенке чайника"></div><figcaption>Ручка приросла к стенке чайника</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="За ручку можно взяться"></div><figcaption>За ручку можно взяться</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Открой просвет внутри ручки и проверь оба крепления. Сохрани силуэт, узор и носик.</p></details><a href="examples/19-kettle.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g2" id="n20" style="--pair:url(examples/previews/20-clock.webp)">
+<div class="row"><h2><span class="idx">20</span>Наручные часы</h2><a href="#n20" aria-label="Ссылка на пример 20">T2 · A4　#</a></div>
+<p>Согласовать стрелочные часы с объявленным временем старта 10:10.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Стрелки показывают другое время"></div><figcaption>Стрелки показывают другое время</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Циферблат совпадает с подписью"></div><figcaption>Циферблат совпадает с подписью</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Передвинь минутную стрелку на вторую отметку часа, часовую — чуть дальше десяти. Корпус и ремешок оставь прежними.</p></details><a href="examples/20-clock.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g2" id="n21" style="--pair:url(examples/previews/21-shelf.webp)">
+<div class="row"><h2><span class="idx">21</span>Натюрморт</h2><a href="#n21" aria-label="Ссылка на пример 21">A7　#</a></div>
+<p>Поставить горшок на одну полку с книгами. В сцене нет подвесов.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Горшок висит над полкой"></div><figcaption>Горшок висит над полкой</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Дно горшка опирается на полку"></div><figcaption>Дно горшка опирается на полку</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Опусти растение вместе с горшком до опоры. Оставь полку, книги и тень на месте.</p></details><a href="examples/21-shelf.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g2" id="n22" style="--pair:url(examples/previews/22-kite.webp)">
+<div class="row"><h2><span class="idx">22</span>Воздушный змей</h2><a href="#n22" aria-label="Ссылка на пример 22">A3 · A4　#</a></div>
+<p>На плакате змей привязан к катушке внизу слева.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Нить обрывается в воздухе"></div><figcaption>Нить обрывается в воздухе</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Нить доходит до катушки"></div><figcaption>Нить доходит до катушки</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Соедини концы нити плавной дугой. Сохрани развевающиеся банты на хвосте.</p></details><a href="examples/22-kite.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g1" id="n23" style="--pair:url(examples/previews/23-search.webp)">
+<div class="row"><h2><span class="idx">23</span>Поиск книг</h2><a href="#n23" aria-label="Ссылка на пример 23">U3　#</a></div>
+<p>Каталог не ответил на запрос «Лес». Неизвестно, есть ли книга.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Сбой сети выглядит как пустая выдача"></div><figcaption>Сбой сети выглядит как пустая выдача</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Запрос сохранён, поиск можно повторить"></div><figcaption>Запрос сохранён, поиск можно повторить</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Отдели ошибку загрузки от нулевого результата. Сохрани запрос, покажи повторный поиск.</p></details><a href="examples/23-search.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g1" id="n24" style="--pair:url(examples/previews/24-email.webp)">
+<div class="row"><h2><span class="idx">24</span>Подписка на журнал</h2><a href="#n24" aria-label="Ссылка на пример 24">U3 · U6　#</a></div>
+<p>В адресе для рассылки пропущен знак @. Остальные символы введены верно.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Ошибка обозначена одной красной рамкой"></div><figcaption>Ошибка обозначена одной красной рамкой</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Под полем показано, чего не хватает"></div><figcaption>Под полем показано, чего не хватает</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Сохрани введённое значение. Добавь короткое пояснение рядом с полем, чтобы оно было понятно без цвета.</p></details><a href="examples/24-email.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g1" id="n25" style="--pair:url(examples/previews/25-switch.webp)">
+<div class="row"><h2><span class="idx">25</span>Настройки приложения</h2><a href="#n25" aria-label="Ссылка на пример 25">U6　#</a></div>
+<p>Камера и звук включены, микрофон выключен. Проверить состояния без распознавания цвета.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="У переключателей меняется только оттенок"></div><figcaption>У переключателей меняется только оттенок</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Положение ползунка дублирует статус"></div><figcaption>Положение ползунка дублирует статус</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Сдвинь ползунок выключенного микрофона влево. Подпиши все три состояния.</p></details><a href="examples/25-switch.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g1" id="n26" style="--pair:url(examples/previews/26-table.webp)">
+<div class="row"><h2><span class="idx">26</span>Карточка ресторана</h2><a href="#n26" aria-label="Ссылка на пример 26">S3 · U1　#</a></div>
+<p>У гостя уже выбраны два места на сегодня. Кухня подтвердила три свободных интервала.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Вместо свободных столов — три обещания"></div><figcaption>Вместо свободных столов — три обещания</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Можно выбрать время на двоих"></div><figcaption>Можно выбрать время на двоих</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Замени рекламные плашки на свободные часы 18:00, 19:30 и 21:00. Сохрани вывеску и рисунок.</p></details><a href="examples/26-table.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g1" id="n27" style="--pair:url(examples/previews/27-plans.webp)">
+<div class="row"><h2><span class="idx">27</span>Выбор тарифа</h2><a href="#n27" aria-label="Ссылка на пример 27">U1 · T2　#</a></div>
+<p>Сопоставить 600 ₽ при помесячной оплате и 6 000 ₽ при оплате за год.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Рядом стоят цены за месяц и за год"></div><figcaption>Рядом стоят цены за месяц и за год</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="У обеих цен одна единица сравнения"></div><figcaption>У обеих цен одна единица сравнения</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Укажи цену за месяц в обоих вариантах. Покажи и сумму, которая спишется за год.</p></details><a href="examples/27-plans.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g1" id="n28" style="--pair:url(examples/previews/28-files.webp)">
+<div class="row"><h2><span class="idx">28</span>Экспорт файлов</h2><a href="#n28" aria-label="Ссылка на пример 28">U1 · U2　#</a></div>
+<p>Выбрать версию отчёта для печати, правки или анализа данных. Макет не подтверждает, какой файл скачивается.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Три одинаковые стрелки скрывают формат"></div><figcaption>Три одинаковые стрелки скрывают формат</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="На кнопках указан формат выгрузки"></div><figcaption>На кнопках указан формат выгрузки</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Подпиши кнопки PDF, PPTX и CSV. Сохрани порядок и названия файлов. Отдельно проверь выдачу файлов в продукте.</p></details><a href="examples/28-files.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g1" id="n29" style="--pair:url(examples/previews/29-delete.webp)">
+<div class="row"><h2><span class="idx">29</span>Удаление проекта</h2><a href="#n29" aria-label="Ссылка на пример 29">U1 · U2　#</a></div>
+<p>Удаление черновика «Север» необратимо. Дать возможность отменить действие до подтверждения.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Непонятно, на что соглашаешься"></div><figcaption>Непонятно, на что соглашаешься</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Видно, что именно будет удалено"></div><figcaption>Видно, что именно будет удалено</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Укажи объект и последствие, назови действие на кнопке. Не путай наличие кнопки с проверкой реального удаления.</p></details><a href="examples/29-delete.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g3" id="n30" style="--pair:url(examples/previews/30-missing.webp)">
+<div class="row"><h2><span class="idx">30</span>Пропуск в статистике</h2><a href="#n30" aria-label="Ссылка на пример 30">D1 · D2　#</a></div>
+<p>В марте счётчик гостей не работал. Данные за январь, февраль, апрель и май подтверждены.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Линия показывает выдуманный результат"></div><figcaption>Линия показывает выдуманный результат</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Разрыв отделяет известные значения"></div><figcaption>Разрыв отделяет известные значения</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Убери мартовскую точку и разорви линию. Не подменяй отсутствие наблюдений нулём или средним.</p></details><a href="examples/30-missing.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g3" id="n31" style="--pair:url(examples/previews/31-donut.webp)">
+<div class="row"><h2><span class="idx">31</span>Доли бюджета</h2><a href="#n31" aria-label="Ссылка на пример 31">D1　#</a></div>
+<p>Показать распределение месячного бюджета. Проверить секторы по числам в легенде.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="У разных долей одинаковый размер"></div><figcaption>У разных долей одинаковый размер</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Сектора занимают 60, 30 и 10 процентов"></div><figcaption>Сектора занимают 60, 30 и 10 процентов</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Проведи границы после 60% и после 90% окружности. Последний сектор занимает 36 градусов.</p></details><a href="examples/31-donut.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g3" id="n32" style="--pair:url(examples/previews/32-cost.webp)">
+<div class="row"><h2><span class="idx">32</span>Смета в рублях</h2><a href="#n32" aria-label="Ссылка на пример 32">T5 · T3　#</a></div>
+<p>Сравнить суммы в одной валюте. Все исходные суммы известны до копейки.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Разряды в столбце скачут"></div><figcaption>Разряды в столбце скачут</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Суммы выровнены по запятой"></div><figcaption>Суммы выровнены по запятой</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Добавь два знака после запятой, раздели тысячи пробелами и выровняй суммы по правому краю.</p></details><a href="examples/32-cost.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g3" id="n33" style="--pair:url(examples/previews/33-forecast.webp)">
+<div class="row"><h2><span class="idx">33</span>Прогноз продаж</h2><a href="#n33" aria-label="Ссылка на пример 33">D2 · D4　#</a></div>
+<p>Известны три месяца продаж. Значения за следующие два месяца пока расчётные.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Прогноз выглядит как итог месяца"></div><figcaption>Прогноз выглядит как итог месяца</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Видно, где заканчивается факт"></div><figcaption>Видно, где заканчивается факт</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Отдели прогноз пунктиром и подписью. Числа и положение точек сохрани.</p></details><a href="examples/33-forecast.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g3" id="n34" style="--pair:url(examples/previews/34-capacity.webp)">
+<div class="row"><h2><span class="idx">34</span>Заполняемость зала</h2><a href="#n34" aria-label="Ссылка на пример 34">D1 · T2　#</a></div>
+<p>В мастерской 12 мест. Заняты 9, осталось 3. Закрашенная метка означает занятую позицию.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Шкала показывает свободные места"></div><figcaption>Шкала показывает свободные места</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Девять закрашенных мест из двенадцати"></div><figcaption>Девять закрашенных мест из двенадцати</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Сверь числитель и знаменатель. Заполни девять ячеек и подпиши, сколько мест осталось.</p></details><a href="examples/34-capacity.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g3" id="n35" style="--pair:url(examples/previews/35-labels.webp)">
+<div class="row"><h2><span class="idx">35</span>Две линии на графике</h2><a href="#n35" aria-label="Ссылка на пример 35">T2 · D4　#</a></div>
+<p>За квартал «Юг» вырос с 10 до 40 заказов, «Север» снизился с 40 до 20.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="После пересечения подписи перепутаны"></div><figcaption>После пересечения подписи перепутаны</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Подписи следуют за своими линиями"></div><figcaption>Подписи следуют за своими линиями</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Проследи обе линии от исходных точек. Переставь только названия у правого края.</p></details><a href="examples/35-labels.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g3" id="n36" style="--pair:url(examples/previews/36-poll.webp)">
+<div class="row"><h2><span class="idx">36</span>Опрос слушателей</h2><a href="#n36" aria-label="Ссылка на пример 36">D4 · P1　#</a></div>
+<p>На встрече были 120 человек. На вопрос о повторном участии ответили пятеро, четверо из них согласились.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Пять ответов превратились во всю аудиторию"></div><figcaption>Пять ответов превратились во всю аудиторию</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Видно, сколько человек ответили"></div><figcaption>Видно, сколько человек ответили</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Сузь вывод до ответивших. Укажи и число ответов, и размер всей группы.</p></details><a href="examples/36-poll.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g4" id="n37" style="--pair:url(examples/previews/37-lemon.webp)">
+<div class="row"><h2><span class="idx">37</span>Этикетка лимонада</h2><a href="#n37" aria-label="Ссылка на пример 37">R2 · T2　#</a></div>
+<p>Заимствовать у вишнёвого лимонада стиль этикетки для лимонного.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="С образца перешёл чужой фрукт"></div><figcaption>С образца перешёл чужой фрукт</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Иллюстрация совпала со вкусом"></div><figcaption>Иллюстрация совпала со вкусом</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Замени вишни долькой лимона. Цвет банки, форму букв и объём оставь прежними.</p></details><a href="examples/37-lemon.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g4" id="n38" style="--pair:url(examples/previews/38-tea.webp)">
+<div class="row"><h2><span class="idx">38</span>Три вида чая</h2><a href="#n38" aria-label="Ссылка на пример 38">R1 · T1　#</a></div>
+<p>Оформить серию из мяты, ромашки и шиповника. Растения и цвета утверждены.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="У двух разных чаёв одно название"></div><figcaption>У двух разных чаёв одно название</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="На каждой коробке свой состав"></div><figcaption>На каждой коробке свой состав</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Исправь название на средней коробке. Повторяющуюся сетку линейки сохрани.</p></details><a href="examples/38-tea.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g4" id="n39" style="--pair:url(examples/previews/39-magazine.webp)">
+<div class="row"><h2><span class="idx">39</span>Обложка журнала</h2><a href="#n39" aria-label="Ссылка на пример 39">T3 · U1　#</a></div>
+<p>Выпуск журнала посвящён ночным электричкам. Два других материала должны остаться на обложке.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Все темы спорят за первое место"></div><figcaption>Все темы спорят за первое место</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Главная тема получила больше места"></div><figcaption>Главная тема получила больше места</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Собери основную тему крупно. Перенеси короткие анонсы вниз, сохрани знак издания и номер.</p></details><a href="examples/39-magazine.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g4" id="n40" style="--pair:url(examples/previews/40-yo.webp)">
+<div class="row"><h2><span class="idx">40</span>Кинотеатр «Ёлки»</h2><a href="#n40" aria-label="Ссылка на пример 40">T1 · T4　#</a></div>
+<p>На утверждённой вывеске название кинотеатра пишется «ЁЛКИ».</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="В названии пропали точки над Ё"></div><figcaption>В названии пропали точки над Ё</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Вывеска повторяет написание бренда"></div><figcaption>Вывеска повторяет написание бренда</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Верни букву Ё в фирменное название. Такое требование относится именно к этой вывеске.</p></details><a href="examples/40-yo.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g4" id="n41" style="--pair:url(examples/previews/41-currency.webp)">
+<div class="row"><h2><span class="idx">41</span>Цена на афише</h2><a href="#n41" aria-label="Ссылка на пример 41">T3 · T6　#</a></div>
+<p>Разместить на афише цену мастер-класса 1 800 ₽. Название и дата остаются на месте.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Знак рубля остался на отдельной строке"></div><figcaption>Знак рубля остался на отдельной строке</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Сумма и валюта читаются вместе"></div><figcaption>Сумма и валюта читаются вместе</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Свяжи разряды и рубль неразрывными пробелами. При изменении цены повторно проверь перенос.</p></details><a href="examples/41-currency.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g4" id="n42" style="--pair:url(examples/previews/42-tote.webp)">
+<div class="row"><h2><span class="idx">42</span>Сумка музея</h2><a href="#n42" aria-label="Ссылка на пример 42">R2 · R3　#</a></div>
+<p>Перенести с плаката на шопер графический знак. Дата старой выставки на сумке не нужна.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Вместе с принтом скопировалась подпись"></div><figcaption>Вместе с принтом скопировалась подпись</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="На сумке остался только заказанный знак"></div><figcaption>На сумке остался только заказанный знак</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Удали дату с сумки, сохрани её на плакате. Проверь, что принт и ручки не изменились.</p></details><a href="examples/42-tote.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g4" id="n43" style="--pair:url(examples/previews/43-night.webp)">
+<div class="row"><h2><span class="idx">43</span>Ночной забег</h2><a href="#n43" aria-label="Ссылка на пример 43">U6 · T3　#</a></div>
+<p>Участнику нужно прочитать время старта с афиши в ленте. Сохранить светящийся круг.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Тонкая дата теряется на светлом пятне"></div><figcaption>Тонкая дата теряется на светлом пятне</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Дату видно на однотонном фоне"></div><figcaption>Дату видно на однотонном фоне</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Перенеси дату и время в тёмную часть афиши. Сохрани заголовок и форму светового пятна.</p></details><a href="examples/43-night.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g5" id="n44" style="--pair:url(examples/previews/44-approval.webp)">
+<div class="row"><h2><span class="idx">44</span>Схема согласования</h2><a href="#n44" aria-label="Ссылка на пример 44">D3 · P2　#</a></div>
+<p>Показать два исхода проверки материала. Публиковать можно только после согласования.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Оба ответа ведут к публикации"></div><figcaption>Оба ответа ведут к публикации</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="При отказе материал уходит на правку"></div><figcaption>При отказе материал уходит на правку</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Исправь результат нижней ветки. Пройди оба пути от вопроса до действия.</p></details><a href="examples/44-approval.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g5" id="n45" style="--pair:url(examples/previews/45-story.webp)">
+<div class="row"><h2><span class="idx">45</span>Порядок слайдов</h2><a href="#n45" aria-label="Ссылка на пример 45">P1 · P2　#</a></div>
+<p>Докладчик ведёт аудиторию от проблемы к наблюдению, а затем предлагает открыть вторую кассу.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Решение появляется до объяснения"></div><figcaption>Решение появляется до объяснения</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Сначала вопрос и замер, затем решение"></div><figcaption>Сначала вопрос и замер, затем решение</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Переставь три слайда по сценарию доклада. На каждом оставь исходный тезис.</p></details><a href="examples/45-story.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g5" id="n46" style="--pair:url(examples/previews/46-cause.webp)">
+<div class="row"><h2><span class="idx">46</span>Заголовок исследования</h2><a href="#n46" aria-label="Ссылка на пример 46">P1 · D4　#</a></div>
+<p>В мае обновили меню кофейни. В апреле было 200 заказов, в мае 240. Контрольной группы нет.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Совпадение назвали причиной"></div><figcaption>Совпадение назвали причиной</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Заголовок описывает наблюдение"></div><figcaption>Заголовок описывает наблюдение</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Сними причинное обещание. Оставь измеренный рост, период и событие, с которым он совпал.</p></details><a href="examples/46-cause.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g5" id="n47" style="--pair:url(examples/previews/47-timeline.webp)">
+<div class="row"><h2><span class="idx">47</span>Календарь запуска</h2><a href="#n47" aria-label="Ссылка на пример 47">P2 · D1　#</a></div>
+<p>Показать последовательность работ. На поиск отведён день, на съёмку пять, на монтаж два.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Равные карточки скрывают длительность"></div><figcaption>Равные карточки скрывают длительность</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Длина этапа соответствует числу дней"></div><figcaption>Длина этапа соответствует числу дней</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Собери восемь дней в одну шкалу. Сохрани порядок и проверь соотношение длин 1 к 5 к 2.</p></details><a href="examples/47-timeline.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g5" id="n48" style="--pair:url(examples/previews/48-hall.webp)">
+<div class="row"><h2><span class="idx">48</span>Карта зала</h2><a href="#n48" aria-label="Ссылка на пример 48">S4 · P2　#</a></div>
+<p>На слайде для гостей показать проход от нижнего входа к сцене между двумя рядами столов.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="Декор занял место инструкции"></div><figcaption>Декор занял место инструкции</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="На плане виден путь от входа к сцене"></div><figcaption>На плане виден путь от входа к сцене</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Используй те же цвета и круги для плана зала. Обозначь начало, направление движения и сцену.</p></details><a href="examples/48-hall.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g5" id="n49" style="--pair:url(examples/previews/49-quote.webp)">
+<div class="row"><h2><span class="idx">49</span>Экран с цитатой</h2><a href="#n49" aria-label="Ссылка на пример 49">T1 · P1　#</a></div>
+<p>В учебной расшифровке гость говорит «Я приду снова, если будет вечерняя группа».</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="При сокращении исчезло условие"></div><figcaption>При сокращении исчезло условие</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Видно, при каком условии придёт гость"></div><figcaption>Видно, при каком условии придёт гость</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Верни вторую часть высказывания в цитату. Сохрани источник и не выдавай условное намерение за обещание.</p></details><a href="examples/49-quote.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<section class="g5" id="n50" style="--pair:url(examples/previews/50-finale.webp)">
+<div class="row"><h2><span class="idx">50</span>Финальный слайд</h2><a href="#n50" aria-label="Ссылка на пример 50">P1 · U1　#</a></div>
+<p>Участники должны записаться на показ до 20 мая. Адрес show.example задан для учебного примера.</p><div class="grid"><figure><span class="label">Было</span><div class="art" role="img" aria-label="После «Спасибо» непонятно, куда идти"></div><figcaption>После «Спасибо» непонятно, куда идти</figcaption></figure>
+<figure><span class="label">Стало</span><div class="art" role="img" aria-label="Есть действие, срок и короткий адрес"></div><figcaption>Есть действие, срок и короткий адрес</figcaption></figure>
+</div><div class="side"><details><summary>Как исправить</summary><p>Верни на слайд способ записи и дедлайн. Оставь благодарность вторым планом.</p></details><a href="examples/50-finale.png" class="big">Открыть PNG ↗</a><a href="#start" class="totop">К темам ↑</a></div></section>
+<footer><p>Все проекты и данные вымышлены. Обе версии созданы для иллюстрации правил скила. Кнопки в макетах статичны.</p><a href="#start">К началу ↑</a></footer>
+</main></body></html>
