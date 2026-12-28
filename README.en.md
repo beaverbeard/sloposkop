@@ -92,13 +92,16 @@ The blue 20 cm vase is BR–20. Both codes are spelled correctly. Each appears b
 
 [Check the label against the product](examples/README.en.md#case-55)
 
-### The slide says Tomsk. What will the speaker say?
+### Can a daisy show you the way to the stage?
 
-The new example covers 12 schools in Tomsk. The presenter still sees the previous city in the notes. In this example the author has asked for the notes to be corrected too.
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/brand/hall-en-mobile.png">
+  <img src="assets/brand/hall-en.png" alt="The first slide shows a flower next to the heading “Getting to the stage”. On the second, six circles mark the tables and an arrow leads from the entrance to the stage." width="1280">
+</picture>
 
-![The slide stays the same while Omsk changes to Tomsk in the speaker notes.](examples/en/58.png)
+The flower has six petals. The hall has six tables. We arranged the same coral circles in two rows, marked the entrance and the stage, and drew an arrow down the aisle.
 
-[Follow the change into the notes](examples/README.en.md#case-58)
+[See the floor plan in the gallery](https://beaverbeard.github.io/sloposkop/en.html#n48)
 
 ### A record sleeve gets its sticker back
 
