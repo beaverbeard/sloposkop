@@ -81,12 +81,21 @@ section p{font-size:16px}.side{flex-wrap:wrap;gap:8px}.side details{flex-basis:1
 }
 @media(prefers-color-scheme:dark){:root{--bg:#0a142e;--ink:#fff6eb;--sub:#bbc8e2;--line:#3a4967;--accent:#9ebdff}}
 @media print{.filters,nav,.totop,.big{display:none}section{break-inside:avoid;display:block!important}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.newsletter{margin:0 0 24px;padding:18px 20px;border:1px solid var(--line);border-radius:12px}
+.newsletter h2{margin:0 0 6px;font-size:clamp(18px,3vw,23px)}
+.newsletter p{max-width:680px;margin:0 0 6px;color:var(--sub)}
+.newsletter a{color:var(--accent)}
 </style></head>
 <body><main id="start">
 <header><div class="top"><div class="brand"><i class="logo" aria-hidden="true"></i>Слопоскоп</div><a href="en.html" style="margin-left:auto">English</a><a class="code" href="https://github.com/beaverbeard/sloposkop">GitHub ↗</a></div>
 <h1>Было <span>→</span> Стало</h1>
 <p>50 пар учебных макетов. Сравните две версии и раскройте «Как исправить», чтобы увидеть ход правки и узнать, что стоит сохранить.</p>
 </header>
+<aside class="newsletter" aria-labelledby="newsletter-title">
+<h2 id="newsletter-title">Рассылка «рИИдактор»</h2>
+<p>В «рИИдакторе» мы разбираем, как писать и редактировать тексты с ИИ. Показываем, как давать агенту понятные задания, сохранять свой голос и проверять факты.</p>
+<a href="https://redaktozavr.ru/rAIdactor?utm_source=skills">Подписаться на рассылку →</a>
+</aside>
 <div class="filters" role="radiogroup" aria-label="Тема"><label><input id="f0" type="radio" name="topic" checked>Все <small>50</small></label>
 <label><input id="f1" type="radio" name="topic" >Сайты и приложения <small>12</small></label>
 <label><input id="f2" type="radio" name="topic" >Иллюстрации <small>9</small></label>

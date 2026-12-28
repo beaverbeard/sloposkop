@@ -19,6 +19,10 @@ toggle['href']='index.html'
 s.h1.contents[0].replace_with('Before ')
 s.h1.contents[-1].replace_with(' After')
 s.header.p.string='50 design examples. Compare the two versions and expand “How to fix it” to see what to change and what to keep. The original artwork uses Russian text.'
+newsletter = s.select_one('.newsletter')
+newsletter.h2.string = 'The riidaktor newsletter'
+newsletter.p.string = 'In riidaktor, our Russian-language newsletter, we explore how to write and edit with AI. Learn to give agents clearer briefs, retain your own voice, and check facts.'
+newsletter.a.string = 'Subscribe to the newsletter →'
 s.select_one('.filters')['aria-label']='Category'
 for l,v in zip(s.select('label'),['All','Web & apps','Illustrations','Data & diagrams','Type & branding','Slides'],strict=True):
     l.contents[1].replace_with(v+' ')

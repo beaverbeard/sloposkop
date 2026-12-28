@@ -196,3 +196,9 @@ Our [96 browser fixtures](tests/README.md) cover eight tasks in six variants, ea
 [MIT license](LICENSE) · [Credits and third-party material](THIRD_PARTY_NOTICES.md) · [Report an issue](https://github.com/beaverbeard/sloposkop/issues)
 
 If a suggested change damaged a good design decision, a small example with the original goal and the detail worth protecting is particularly useful. Remove confidential material before posting.
+
+## The riidaktor newsletter
+
+In riidaktor, our Russian-language newsletter, we explore how to write and edit with AI. Learn to give agents clearer briefs, retain your own voice, and check facts.
+
+[Subscribe to the newsletter →](https://redaktozavr.ru/rAIdactor?utm_source=skills)

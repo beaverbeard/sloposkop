@@ -82,12 +82,21 @@ section p{font-size:16px}.side{flex-wrap:wrap;gap:8px}.side details{flex-basis:1
 }
 @media(prefers-color-scheme:dark){:root{--bg:#0a142e;--ink:#fff6eb;--sub:#bbc8e2;--line:#3a4967;--accent:#9ebdff}}
 @media print{.filters,nav,.totop,.big{display:none}section{break-inside:avoid;display:block!important}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.newsletter{margin:0 0 24px;padding:18px 20px;border:1px solid var(--line);border-radius:12px}
+.newsletter h2{margin:0 0 6px;font-size:clamp(18px,3vw,23px)}
+.newsletter p{max-width:680px;margin:0 0 6px;color:var(--sub)}
+.newsletter a{color:var(--accent)}
 </style></head>
 <body><main id="start">
 <header><div class="top"><div class="brand"><i aria-hidden="true" class="logo"></i>Sloposkop</div><a href="index.html" style="margin-left:auto">Русский</a><a class="code" href="https://github.com/beaverbeard/sloposkop">GitHub ↗</a></div>
 <h1>Before <span>→</span> After</h1>
 <p>50 design examples. Compare the two versions and expand “How to fix it” to see what to change and what to keep. The original artwork uses Russian text.</p>
 </header>
+<aside class="newsletter" aria-labelledby="newsletter-title">
+<h2 id="newsletter-title">The riidaktor newsletter</h2>
+<p>In riidaktor, our Russian-language newsletter, we explore how to write and edit with AI. Learn to give agents clearer briefs, retain your own voice, and check facts.</p>
+<a href="https://redaktozavr.ru/rAIdactor?utm_source=skills">Subscribe to the newsletter →</a>
+</aside>
 <div aria-label="Category" class="filters" role="radiogroup"><label><input checked="" id="f0" name="topic" type="radio"/>All <small>50</small></label>
 <label><input id="f1" name="topic" type="radio"/>Web &amp; apps <small>12</small></label>
 <label><input id="f2" name="topic" type="radio"/>Illustrations <small>9</small></label>
