@@ -11,15 +11,18 @@
 
 We reviewed **2,266 sources** across two rounds. The first covered 1,566 works. The second added 700 new sources. Explore 60 before-and-after pairs below.
 
-## A ticket for yesterday
+## Where’s the bread?
 
-Friends plan to meet on the evening of 23 August for a rooftop screening. The film starts half an hour after midnight. Which date should they book?
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/brand/bakery-en-mobile.png">
+  <img src="assets/brand/bakery-en.png" alt="Before, “More than bread” and a “Learn more” button. After, a 500 g wheat sourdough loaf for 280 ₽, pickup at 5 pm today and a “Reserve a loaf” button." width="1280">
+</picture>
 
-![The poster on the left says 23 August at 00:30. The corrected poster says 24 August and specifies the night of 23–24 August.](examples/en/51.png)
+Crumb’s homepage had room for quality, care and tradition. Somehow it ran out of room for bread.
 
-The first poster sends people to the roof a day early. The edit changes the date and spells out the night. The skyline, crescent moon, type and start time stay intact.
+Now you can see what’s coming out of the oven at five, how much it costs and how to reserve a loaf. **The purple stays. It was never the problem.**
 
-[See the annotation](examples/en/51-note.png) · [What to check before printing](examples/README.en.md#case-51)
+[Explore the example in the gallery](https://beaverbeard.github.io/sloposkop/en.html#n1)
 
 ## Three modes
 
