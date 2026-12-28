@@ -1,10 +1,13 @@
 """Render the bilingual GitHub art with Onest, FontTools and CairoSVG."""
 from pathlib import Path
 import subprocess
+from corpus import count
+
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 import cairosvg
 
+counts = count()
 OUT=Path(__file__).resolve().parents[1]/'assets/brand'
 def load(name):
     font=TTFont(subprocess.check_output(['fc-match','-f','%{file}',f'Onest:style={name}']).decode())
@@ -57,16 +60,20 @@ for dark in [False,True]:
         lockup=mark(left,178,1)+label(left+222,295,name,size,fg,1,tracking)
         base+=lockup
         write('cover-'+lang+'-'+mode,1280,500,base,name)
+        # Shorter banner brings the first worked example into view in the README.
+        compact=f'<rect width="1280" height="304" fill="{bg}"/><g transform="translate(0 -98)">{lockup}</g>'
+        write('header-'+lang+'-'+mode,1280,304,compact,name)
         if not dark:
             social=f'<rect width="1280" height="640" fill="{bg}"/><g transform="translate(0 70)">{lockup}</g>'
             write('social-'+lang,1280,640,social,name)
-        names=['разных работ','карточек','проверок','пар примеров'] if ru else ['distinct works','evidence cards','checks','example pairs']
+        names=['источников','записей в атласе','проверок','пар примеров'] if ru else ['sources','atlas records','checks','example pairs']
+        numbers=[format(counts[key], ',').replace(',', ' ' if ru else ',') for key in ('total','observations','rules','examples')]
         s=f'<rect width="1280" height="204" fill="{bg}"/>'
         for i,k in enumerate(names):
             x=43+320*i
-            s+=label(x,109,['1 566' if ru else '1,566','576','40','50'][i],74,blue,1,-3)+label(x+2,155,k,26,fg)
+            s+=label(x,109,numbers[i],74,blue,1,-3)+label(x+2,155,k,26,fg)
             if i:s+=f'<path d="M{i*320} 44v116" stroke="{rule}" stroke-width="2"/>'
-        write('numbers-'+lang+'-'+mode,1280,204,s,name+' · 1566 / 576 / 40 / 50')
+        write('numbers-'+lang+'-'+mode,1280,204,s,name+' · '+' / '.join(numbers))
 logo=write('icon',256,256,'<rect width="256" height="256" rx="45" fill="#fbf3e8"/>'+mark(16,46,1.135),'Sloposkop')
 cairosvg.svg2png(bytestring=logo,write_to=str(OUT.parents[1]/'.claude-plugin/icon.png'))
 (OUT.parents[1]/'docs/mark.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 197 145">'+mark(0,0,1)+'</svg>')

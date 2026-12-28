@@ -6,7 +6,15 @@
 
 Для первого вопроса нужны эксперименты со зрителями. Для второго полезны проверки по исходным данным, брифу и сценарию. Для третьего мы собрали процедуры ревью. Эффект конкретного исправления ещё предстоит измерять на новых работах.
 
-## 17 тематических досье
+## Два обзора
+
+Всего мы изучили **2 266 источников**. В первом обзоре учитывали уникальные работы по полю `work` [в реестре](sources.csv). Во втором отбирали новые материалы, сверяя их с первым обзором и объединяя версии одной работы. В [наблюдениях](../.claude/skills/sloposkop/references/observations.jsonl) источник обозначен полем `source`. У одной работы могут быть разные адреса и несколько наблюдений.
+
+Во втором обзоре из 1 003 кандидатов отобрали 700. Среди них 204 материала о реакциях зрителей, 190 о практике дизайнеров, 167 о восприятии и измерениях, 139 о правках и контрпримерах. В повторное чтение попали 158 работ. В 150 случаях оба читателя смогли проверить нужные фрагменты, в восьми доступ был частичным. Эти 150 входят в 700. В подсчёт не включали 303 отклонённых кандидата.
+
+Из 1 977 записей второго обзора 1 538 поддерживают гипотезу, 352 описывают пределы её применимости или контрпримеры, 87 дают контекст. Содержание [66 групп](../.claude/skills/sloposkop/references/mechanisms.jsonl) помогает выбрать вопрос для проверки. Ими нельзя измерить, как часто встречается ошибка.
+
+## Первый обзор. 17 тематических досье
 
 [Скачать реестр источников](sources.csv) · [Открыть указатель проверок](../.claude/skills/sloposkop/references/evidence.md)
 
@@ -75,6 +83,8 @@ python3 .claude/skills/sloposkop/scripts/lookup.py D1 --limit 3
 Это инженерные проверки. Они не измеряют качество самостоятельного выбора правки агентом на незнакомом проекте, реакцию аудитории или точность определения авторства. Для следующего исследования особенно полезны случаи, когда предложенное улучшение стирает удачное авторское решение.
 
 ## English data guide
+
+Across both reviews we examined **2,266 sources**. The second review screened 1,003 candidates against the first collection, retained 700 new sources and excluded 303. Two readers could recheck the relevant material for 150 of those 700. Count distinct `source` IDs in the [second review](../.claude/skills/sloposkop/references/observations.jsonl). The 23 follow-ups are part of its 1,977 records.
 
 The table gives topic, entries, directly relevant entries, Russian-language entries and cards. In [sources.csv](sources.csv), `id` identifies an entry within a review, and `work` identifies the same publication across reviews. Group by `work` to count 1,566 distinct works. There are 209 works used across multiple reviews. The total includes 358 repeat entries. Different works may use the same participants or datasets.
 

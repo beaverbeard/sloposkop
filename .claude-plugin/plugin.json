@@ -1,8 +1,8 @@
 {
   "name": "sloposkop",
   "displayName": "Слопоскоп · Sloposkop",
-  "version": "0.1.0",
-  "description": "Находит и убирает визуальный нейрослоп. Review and fix visual AI slop in images, interfaces, charts and presentations.",
+  "version": "1.0.0",
+  "description": "Помогает избежать, найти и убрать визуальный нейрослоп. Prevent, review and fix visual AI slop in images, interfaces, charts and presentations.",
   "author": {"name": "Rodion Scryabin (beaverbeard)", "url": "https://github.com/beaverbeard"},
   "repository": "https://github.com/beaverbeard/sloposkop",
   "license": "MIT",

@@ -2,8 +2,10 @@
 from pathlib import Path
 from collections import Counter, defaultdict
 from urllib.parse import unquote,urlsplit
-import zipfile,json,re,csv,subprocess,sys
+import argparse,zipfile,json,re,csv,subprocess,sys
+
 root=Path(__file__).resolve().parents[1]
+subprocess.run([sys.executable, '-B', str(root/'tools/corpus.py')], check=True)
 skill=root/'.claude/skills/sloposkop'
 docs=root/'docs'
 def readrows(path):return list(map(json.loads,path.read_text().splitlines()))
@@ -42,7 +44,12 @@ for f in ['index.html','en.html']:
         assert set(x['rule'].split(' · '))<=codes
         assert 'id="'+x['id']+'"' in html
         assert (ex/x['file']).exists() and (ex/'previews'/Path(x['file']).with_suffix('.webp')).exists()
-with zipfile.ZipFile(docs/'downloads/sloposkop.zip') as z:
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--archive', type=Path, default=docs/'downloads/sloposkop.zip')
+with zipfile.ZipFile(parser.parse_args().archive) as z:
+    expected={'sloposkop/LICENSE'} | {'sloposkop/'+p.relative_to(skill).as_posix()
+        for p in skill.rglob('*') if p.is_file() and p.suffix in ('','.md','.jsonl','.yaml','.js','.py')}
+    assert set(z.namelist()) == expected and len(z.namelist()) == len(expected)
     assert z.testzip() is None
     for f in z.namelist():
         path=Path(f).relative_to('sloposkop')
@@ -52,4 +59,4 @@ for p in root.rglob('*.md'):
     for href in re.findall(r'\]\(([^)]+)\)|(?:src|srcset)="([^"]+)"',p.read_text()):
         u=urlsplit(''.join(href))
         if not u.scheme and u.path:assert (p.parent/unquote(u.path)).exists(),(p,href)
-print('1,924 entries, 1,566 works, 576 cards, 40 checks, 50 pairs, ZIP and local links OK')
+print('First review: 1,924 entries, 1,566 works, 576 cards. 40 checks, 50 original pairs, ZIP and local links OK')

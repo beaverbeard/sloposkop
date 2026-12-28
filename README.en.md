@@ -1,95 +1,40 @@
-# Sloposkop
-
-[Русский](README.md) · [English](README.en.md)
+**1.0.0**　·　[Download ZIP](https://github.com/beaverbeard/sloposkop/releases/latest/download/sloposkop.zip)　·　[Русский](README.md)　/　English
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/pointnote-en-dark.png">
-  <img src="assets/brand/pointnote-en-light.png" alt="Sloposkop. An eye on two slides." width="1280">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/header-en-dark.svg">
+  <img src="assets/brand/header-en-light.svg" alt="Sloposkop. An eye on two slides." width="1280">
 </picture>
 
-**Sloposkop helps AI agents find and fix visual AI slop.** It compares a design with its brief, explains where the message gets lost and suggests small, targeted edits. Use it for slides, charts, illustrations, websites, interfaces and packaging.
+**Sloposkop helps AI agents spot and fix visual AI slop.** Give it a slide, website, package or illustration. It shows where the message gets lost, suggests a small edit and points out what to keep.
 
-> **Working on the words, too?** Give [Megatext](https://github.com/beaverbeard/megatext) your notes or a draft in Russian. It can turn an outline into a talk, sharpen slide headlines and check facts. Include a couple of writing samples to help it match your voice.
->
-> **Putting a deck together?** Use [PointNote](https://github.com/beaverbeard/pointnote) to shape the story and design the slides. Then give Sloposkop the brief and the deck. Ask it to check whether key numbers are legible at presentation size, charts exaggerate differences or caveats got lost in the layout.
+[Install](#installation)　·　[10 annotated examples](examples/README.en.md)　·　[First 50 pairs](docs/examples/README.en.md)　·　[Research](#research)
 
-[Download the skill](https://github.com/beaverbeard/sloposkop/releases/latest/download/sloposkop.zip) · [Install](#installation) · [50 examples](https://beaverbeard.github.io/sloposkop/en.html) · [Research](#research) · [Русский](README.md)
+We reviewed **2,266 sources** across two rounds. The first covered 1,566 works. The second added 700 new sources. Explore 60 before-and-after pairs below.
 
-## What decision are we asking for?
+## A ticket for yesterday
 
-One location took 50 orders in a week. Of those, 38 came in after 6 pm. The team wants to try an evening shift for two weeks. Three identical cards give the proposal, the evidence and the caveat equal weight.
+Friends plan to meet on the evening of 23 August for a rooftop screening. The film starts half an hour after midnight. Which date should they book?
 
-![The proposal moves into the heading and a dot chart shows 38 of 50 orders.](docs/examples/06-pitch.png)
+![The poster on the left says 23 August at 00:30. The corrected poster says 24 August and specifies the night of 23–24 August.](examples/en/51.png)
 
-The audience can now see what to vote on. The dots show the share of evening orders. The note beside them makes it clear that one week of observations at a single location cannot speak for the entire chain.
+The first poster sends people to the roof a day early. The edit changes the date and spells out the night. The skyline, crescent moon, type and start time stay intact.
 
-## Research
+[See the annotation](examples/en/51-note.png) · [What to check before printing](examples/README.en.md#case-51)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/numbers-en-dark.svg">
-  <img src="assets/brand/numbers-en-light.svg" alt="1,566 distinct works, 576 evidence cards, 40 checks, 50 example pairs." width="1280">
-</picture>
-
-We reviewed research and practitioner observations across **17 topics**, from anatomy, light and object function to multilingual lettering, interaction and slide narratives. Each topic includes 100–136 works. We read relevant sections of full texts and recorded methods, examples and limitations.
-
-| What we collected | What the numbers mean |
-|---|---|
-| **1,924 entries** | 939 directly addressed a review question. Another 985 supplied context, explanations or counterexamples. |
-| **1,566 distinct works** | 209 works appeared in multiple reviews, accounting for 358 repeat entries. Different publications can still share datasets. |
-| **576 cards** | 326 empirical observations, 36 practitioner observations, 171 analytical syntheses and 43 hypotheses to test. |
-| **40 checks across 8 modules** | Overlapping observations are grouped by how to inspect the design. Each check has a failure case, a legitimate exception and a repair to verify. |
-| **50 before-and-after pairs** | 100 purpose-built layouts. Both versions use fictional examples. The artwork is in Russian, with an English walkthrough for every pair. |
-
-[Source register](research/sources.csv) · [Topic table and data guide](research/README.md#english-data-guide) · [Russian source cards](.claude/skills/sloposkop/references/cards.jsonl) · [Reproduce the counts](tests/check.py)
-
-### What people notice
-
-In [Kamali et al., section 5.6](https://doi.org/10.1145/3706598.3713962), participants left 34,675 optional comments explaining why they suspected AI generation. Anatomy came up in 61% of comments, style in 30%, and object function in 21%. Comments could mention more than one category. In the researchers’ own annotations, functional problems were the most common.
-
-Even when the hands look fine, it pays to follow the chain.
-
-![Before, the bicycle chain falls short of the rear wheel. After, it connects the two sprockets.](docs/examples/17-bike.png)
-
-## What changes in practice
-
-### Keep the purple. Bring back the bread.
-
-A bakery takes reservations for the next batch. Its homepage talks about care and tradition. A customer needs to know what is in the oven, when it will be ready and how to reserve a loaf.
-
-![A generic hero becomes a preorder screen with bread, time, price and weight.](docs/examples/01-bakery.png)
-
-The details come from the brief. If price or availability is unknown, the review should flag the missing information. Inventing an offer would create a new problem.
-
-### Check the impression as well as the numbers
-
-Friday sold 98 tickets and Saturday sold 100. Both charts have accurate labels. On the left, the axis starts at 96, making the second bar twice as tall.
-
-![The chart on the right shows the same two-ticket difference from a common zero baseline.](docs/examples/02-bars.png)
-
-The encoding matters. Bar length carries the comparison here. A line chart of small fluctuations can benefit from a clearly marked, narrow range.
-
-### Change the color of one cat
-
-An animal shelter needs a poster for three orange cats and two gray cats. The lettering is crisp, the composition works and there are exactly five cats. Ready to print?
-
-![Two orange cats on the left. On the right, the center cat has changed color to match the brief.](docs/examples/11-cats.png)
-
-Only **one** cat needs a change. The collars, expressions, background and composition are worth keeping. That distinction drives the review.
-
-**[Browse all 50 examples →](https://beaverbeard.github.io/sloposkop/en.html)** · [View on GitHub](docs/examples/README.en.md)
-
-The collection covers 12 web and app screens, nine illustrations, 11 data graphics and diagrams, ten typography and branding examples, and eight presentation examples.
-
-## Two modes
+## Three modes
 
 | Mode | When to use it | What you get |
 |---|---|---|
+| **Prevent** | “Review my brief before design starts. How can I show that a second checkout was approved only for summer?” | A more specific brief and a test for the first draft. |
 | **Detect** | “Review this”, “flag problems”, or any ambiguous request | Specific locations, task impact and proposed changes. Files stay untouched. |
 | **Fix** | Explicit requests to edit or repair the work | Targeted changes where the agent has access, a repeat check and a clear distinction between completed edits and suggestions. |
 
 Start with the complete artifact, the brief and the intended viewing size. Name the details that must survive any edit. It is fine for a review to find nothing worth changing.
 
-### Prompts to try
+[Summer shift example](examples/README.en.md#case-54)
+
+<details>
+<summary><strong>Four more prompts for your own projects</strong></summary>
 
 **Landing page**
 
@@ -107,19 +52,117 @@ Start with the complete artifact, the brief and the intended viewing size. Name 
 
 > Hide the caption. What happened here, and which details belong to this particular story? Suggest a minimal change if the treatment erased something important. Do not add artificial imperfections.
 
+</details>
+
+## Can you spot the mistake?
+
+South moved to first place after sorting. It had 120 orders. Find South using just the legend.
+
+<p align="center"><img src="examples/en/52-before.png" width="640" alt="The legend shows North in teal and South in coral. The bar for 120 is teal."></p>
+
+<details>
+<summary><strong>Reveal the annotated review</strong></summary>
+
+Color followed rank. South has 120 orders by its label and 90 by its color. Both bars belong to one finding.
+
+![Sloposkop highlights the two swapped bars and gives one instruction.](examples/en/52-note.png)
+
+**Retest.** Start at South in the legend. Follow the coral color to a bar and read the value at the end. You should get 120.
+
+![The corrected coral bar represents South and has the value 120.](examples/en/52.png)
+
+</details>
+
+### One review, two formats
+
+[**PNG for sharing**](examples/en/52-note.png) puts a short instruction beside the marked design. [**Interactive HTML**](examples/en/52.html) lets you hide markers, read the reasoning and check the result. Download the HTML and open it locally. The image is included.
+
+> Check this chart against the source table. Start with a category that changed rank. Mark the mistake. Give me a short PNG for chat and a detailed HTML review for the designer. Leave the original alone.
+
+## Three more edits
+
+### Two vases, two valid SKUs
+
+The blue 20 cm vase is BR–20. Both codes are spelled correctly. Each appears below the wrong product.
+
+![The labels swap places. BR–20 now belongs to the blue vase and BR–30 to the rust one.](examples/en/55.png)
+
+[Check the label against the product](examples/README.en.md#case-55)
+
+### The slide says Tomsk. What will the speaker say?
+
+The new example covers 12 schools in Tomsk. The presenter still sees the previous city in the notes. In this example the author has asked for the notes to be corrected too.
+
+![The slide stays the same while Omsk changes to Tomsk in the speaker notes.](examples/en/58.png)
+
+[Follow the change into the notes](examples/README.en.md#case-58)
+
+### A record sleeve gets its sticker back
+
+Each volume in the series has a different palette and pattern angle. The red numbered sticker ties them together. It went missing on the second release.
+
+![The second sleeve gets sticker 02 while keeping its lavender background and distinct pattern.](examples/en/60.png)
+
+[See the cover review](examples/README.en.md#case-60) · [All 10 annotated pairs](examples/README.en.md) · [First 50 examples](https://beaverbeard.github.io/sloposkop/en.html)
+
+These are fictional teaching examples. The first 50 use Russian artwork with English explanations. The new 10 have English artwork and notes. Interface mockups show screen states. Test clicks, navigation and keyboard behavior in the running product.
+
+## Research
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/numbers-en-dark.svg">
+  <img src="assets/brand/numbers-en-light.svg" alt="2,266 sources, 1,977 second-review records, 40 checks, 60 example pairs." width="1280">
+</picture>
+
+Our first review covered research and practitioner observations across **17 topics**, from anatomy, light and object function to multilingual lettering, interaction and slide narratives. Each topic includes 100–136 works. We read relevant sections of full texts and recorded methods, examples and limitations.
+
+| What we collected | What the numbers mean |
+|---|---|
+| **1,924 entries** | 939 directly addressed a review question. Another 985 supplied context, explanations or counterexamples. |
+| **1,566 distinct works** | 209 works appeared in multiple reviews, accounting for 358 repeat entries. Different publications can still share datasets. |
+| **576 cards** | 326 empirical observations, 36 practitioner observations, 171 analytical syntheses and 43 hypotheses to test. |
+| **700 new sources** | We screened 1,003 candidates for the second review and excluded 303. We fully rechecked 150 of the accepted sources, counting each only once. |
+| **1,977 records** | The second review produced 1,954 observations and 23 follow-ups. We grouped this material by 66 mechanisms and hypotheses, with evidence and limitations. |
+| **40 checks across 8 modules** | Overlapping observations are grouped by how to inspect the design. Each check has a failure case, a legitimate exception and a repair to verify. |
+| **60 before-and-after pairs** | 120 purpose-built layouts. The 10 new pairs include English artwork, annotations and interactive reviews. |
+
+[Second review records](.claude/skills/sloposkop/references/observations.jsonl) · [66 mechanisms and hypotheses](.claude/skills/sloposkop/references/mechanisms.jsonl).
+
+[First review register](research/sources.csv) · [Topic table and data guide](research/README.md#english-data-guide) · [Russian source cards](.claude/skills/sloposkop/references/cards.jsonl) · [Reproduce the counts](tools/corpus.py)
+
+### What people notice
+
+In [Kamali et al., section 5.6](https://doi.org/10.1145/3706598.3713962), participants left 34,675 optional comments explaining why they suspected AI generation. Anatomy came up in 61% of comments, style in 30%, and object function in 21%. Comments could mention more than one category. In the researchers’ own annotations, functional problems were the most common.
+
+Even when the hands look fine, it pays to follow the chain.
+
+![Before, the bicycle chain falls short of the rear wheel. After, it connects the two sprockets.](docs/examples/17-bike.png)
+
+## Can it tell who made an image?
+
+Visual cues alone cannot establish authorship. Smooth skin can come from retouching. Repeated cards may help compare equivalent plans. Sloposkop looks for a consequence you can demonstrate. A screenshot can show a button. Confirming what it opens or whether a failed attempt preserves user input requires a working interface.
+
+## From draft to presentation
+
+**[Megatext](https://github.com/beaverbeard/megatext)** helps draft a talk in Russian, sharpen slide headlines and check facts. Include a couple of writing samples so it can match your voice.
+
+**[PointNote](https://github.com/beaverbeard/pointnote)** turns the story into slides. It includes Sloposkop starting with PointNote 0.4.0. The embedded version varies by release.
+
+> Build a meeting deck with PointNote. Use its built-in Sloposkop review to find proposals that look like facts, headlines that contradict charts and details lost during PDF export. Show the findings and leave the slides untouched.
+
 ## Installation
 
 Ask an agent with local skill installation support to do the following.
 
 ```text
-Install Sloposkop from https://github.com/beaverbeard/sloposkop
+Install Sloposkop from this copy of the repository.
 The skill directory is .claude/skills/sloposkop
 Keep SKILL.md, agents, references and scripts together.
 Open the English guide and verify that checks D1 and S3 are available.
 Leave my project files untouched.
 ```
 
-For manual installation, [download sloposkop.zip](https://github.com/beaverbeard/sloposkop/releases/latest/download/sloposkop.zip). It contains a single bilingual skill folder. If your application supports skill ZIP imports, use the ZIP directly. Otherwise extract the folder into the agent's skill directory. Typical local paths are `~/.codex/skills/sloposkop/SKILL.md` or `~/.claude/skills/sloposkop/SKILL.md`.
+For this version, copy the complete [sloposkop folder](.claude/skills/sloposkop). For a packaged build, check the version in [Releases](https://github.com/beaverbeard/sloposkop/releases). If your application supports skill ZIP imports, use the ZIP directly. Otherwise extract the folder into the agent's skill directory. Put the folder in `~/.codex/skills/` for Codex or `~/.claude/skills/` for Claude Code.
 
 Open a fresh session, attach a design and ask for “Sloposkop, Detect only”. For image-capable chats without native skill support, attach the [English field guide](.claude/skills/sloposkop/references/english.md) alongside the artifact. Editing and browser checks depend on the host's available tools.
 
@@ -140,26 +183,16 @@ Open a fresh session, attach a design and ask for “Sloposkop, Detect only”. 
 
 ## Local tools and validation
 
+- [find.py](.claude/skills/sloposkop/scripts/find.py) searches both reviews for examples, counterexamples and limitations.
+- [mark.py](.claude/skills/sloposkop/references/markup.md) turns the same notes into a shareable PNG or an interactive HTML review.
 - [lookup.py](.claude/skills/sloposkop/scripts/lookup.py) retrieves evidence cards by check code or card ID.
 - [compare.py](.claude/skills/sloposkop/scripts/compare.py) compares selected text and structure in two SVG, PPTX or PDF files. PDF support requires PyMuPDF.
 - [probe.js](.claude/skills/sloposkop/scripts/probe.js) inspects a browser frame for clipping, covered targets and some labeling and contrast issues.
 
 These scripts run locally without calling AI services. The agent itself runs in the application you chose.
 
-Our [96 browser fixtures](tests/README.md) cover eight tasks in six variants, each with a faulty and a control state. Repairs for the 48 faulty cases were scripted. The tests check engineering behavior. We have yet to measure how often an agent independently picks the right fix on unfamiliar projects or how people respond to the results.
+Our [96 browser fixtures](tests/README.md) cover eight tasks in six variants, each with a faulty and a control state. Repairs for the 48 faulty cases were scripted. The tests check engineering behavior. They cannot measure audience response or how often an agent independently picks the right fix.
 
-## Can it tell who made an image?
-
-Visual cues alone cannot establish authorship. Smooth skin can come from retouching. Repeated cards may help compare equivalent plans. Sloposkop looks for a consequence you can demonstrate. A screenshot can show a button. Confirming what it opens or whether a failed attempt preserves user input requires a working interface.
-
-## Using Sloposkop with PointNote
-
-With both skills installed, try this prompt.
-
-> Build a meeting deck from my brief using PointNote. Then run Sloposkop in Detect mode. Show me where the proposal could be mistaken for a fact, where a chart conflicts with its headline and what went missing in the PDF export. If the PDF is unavailable, say so. Leave the slides unchanged.
-
-Sloposkop also works on its own with slides from any presentation editor.
-
-[ZIP in this repository](docs/downloads/sloposkop.zip) · [MIT license](LICENSE) · [Credits and third-party material](THIRD_PARTY_NOTICES.md) · [Report an issue](https://github.com/beaverbeard/sloposkop/issues)
+[MIT license](LICENSE) · [Credits and third-party material](THIRD_PARTY_NOTICES.md) · [Report an issue](https://github.com/beaverbeard/sloposkop/issues)
 
 If a suggested change damaged a good design decision, a small example with the original goal and the detail worth protecting is particularly useful. Remove confidential material before posting.
